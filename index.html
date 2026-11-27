@@ -377,6 +377,31 @@ input[type=checkbox]{width:auto;accent-color:var(--pk);transform:scale(1.3)}
 @keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:1;transform:translate(0,-14vh) scale(1.15)}100%{transform:translate(var(--sx),-100vh) scale(1);opacity:0}}
 .reacts-bar{display:flex;gap:6px;padding:12px 10px 0}
 .reacts-bar button{flex:1;font-size:1.5rem;padding:8px 0;border-radius:12px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sgrid button{padding:8px 4px;flex-direction:column;gap:2px;line-height:1.1}
+.ghostfall{animation:ghFall 1.4s cubic-bezier(.5,0,.8,.4) both}
+@keyframes ghFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.vetobox{position:relative}
+.vstamp{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:'Bungee';font-size:9vh;color:#ff3b5c;border:1vh solid #ff3b5c;padding:1vh 2vw;background:#fffe;border-radius:1vh;white-space:nowrap;animation:vStamp .5s cubic-bezier(.2,1.6,.4,1) 1s both}
+@keyframes vStamp{from{opacity:0;transform:scale(3.5) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(-14deg)}}
+.wheelbox{position:relative;width:74vh;height:74vh;z-index:3}
+.wheelbox svg{width:100%;height:100%;filter:drop-shadow(1vh 1.4vh 0 #0009)}
+.wptr{position:absolute;left:50%;top:-3vh;translate:-50% 0;font-size:9vh;z-index:4;color:#fff;text-shadow:0 .6vh 0 #1a1030;line-height:1}
+.rres{position:relative;z-index:4;background:#fff;color:#111;border:1vh solid #111;border-radius:2vh;padding:4vh 4vw;max-width:80vw;box-shadow:1.5vh 1.5vh 0 #111;font-family:'Permanent Marker';font-size:8vh;line-height:1.1;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;transform:rotate(-2deg)}
+.eq{display:flex;gap:1vw;height:22vh;align-items:flex-end;margin:4vh 0}
+.eq i{width:3vw;background:linear-gradient(var(--pk),var(--pu));border-radius:1vh;animation:eqB .5s ease-in-out infinite alternate}
+.eq i:nth-child(2n){animation-duration:.35s}.eq i:nth-child(3n){animation-duration:.6s}
+@keyframes eqB{from{height:15%}to{height:100%}}
+.mic{font-size:26vh;line-height:1;animation:shake .6s ease infinite}
+.kcd{font-family:'Bungee';font-size:12vh;color:var(--yl);margin-top:2vh}
+.hands{font-size:10vh;margin-top:3vh;animation:floaty 1.2s ease-in-out infinite alternate}
+#silBan{position:fixed;left:50%;top:1vh;translate:-50% 0;z-index:59;background:#111;color:#fff;border:.5vh solid var(--yl);border-radius:2vh;padding:1.2vh 2.4vw;font-family:'Bungee';font-size:3vh;box-shadow:0 0 30px #ffd23f88;animation:pulse 1.2s infinite;white-space:nowrap}
+.dside{position:absolute;top:52%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;z-index:4}
+.dside.l{left:25%;animation:dIn .6s cubic-bezier(.2,1.3,.4,1) both;--fx:-60vw}
+.dside.r{left:75%;animation:dIn .6s cubic-bezier(.2,1.3,.4,1) .15s both;--fx:60vw}
+@keyframes dIn{from{transform:translateX(var(--fx))}to{transform:none}}
+.vs{position:absolute;left:50%;top:48%;translate:-50% -50%;font-family:'Bungee';font-size:18vh;color:var(--yl);text-shadow:1vh 1vh 0 #1a1030,0 0 40px #ff2e93;z-index:5;animation:pop .6s .5s both}
+.dcd{position:absolute;left:50%;bottom:7vh;translate:-50% 0;font-family:'Bungee';font-size:8vh;z-index:5;white-space:nowrap;text-shadow:.6vh .6vh 0 #1a1030}
 .hdrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #22222e}
 .hdrow img{height:44px;width:44px;object-fit:contain;background:repeating-conic-gradient(#2a2a3a 0 25%,#1a1a26 0 50%) 0 0/10px 10px;border-radius:8px}
 .hdrow span{flex:1}
@@ -496,6 +521,13 @@ const CONFIG = {
     32:"Dentes na boca (ou deveria) 🦷",33:"A idade de Cristo ✝️",40:"Entrou nos ENTA 👴",42:"A resposta pra vida, o universo e tudo mais 🌌",
     45:"Fim do primeiro tempo ⚽",50:"Cinquentou! 👵",51:"Uma boa ideia 🥃",53:"DDD de Pelotas 🍬",55:"DDI do Brasil 🇧🇷",60:"Sessentou! 🧓",
     64:"Nintendo 64 🎮",66:"Rota 66 🛣️",67:"SIX SEVEN 🤷🤷",69:"Sem comentários 😏",71:"DDD de Salvador ☎️",75:"FINALIZOU O BINGO! 🏁"},
+  // Opções da Roleta do Caos (também dá pra editar no controle do anfitrião)
+  ROLETA: ["Todo mundo troca de lugar! 🔄","O último a levantar a mão paga prenda ✋","Todo mundo canta parabéns AGORA 🎂","A aniversariante escolhe a próxima música 🎵",
+    "Brinde geral! 🥂","Elogie a pessoa da sua direita 🫶","Quem estiver de preto faz uma dancinha 🖤","A aniversariante escolhe alguém pra pagar prenda 👑",
+    "Selfie em grupo AGORA! 📸","Todo mundo grita BINGO DO CAOS! 📣"],
+  EU_NUNCA: ["Eu nunca mandei mensagem pra pessoa errada","Eu nunca fingi que estava doente pra faltar","Eu nunca cantei Fresno no chuveiro","Eu nunca stalkeei o ex",
+    "Eu nunca chorei vendo filme de animação","Eu nunca esqueci o aniversário de alguém importante","Eu nunca caí na rua na frente de todo mundo","Eu nunca menti a minha idade",
+    "Eu nunca comi algo que caiu no chão","Eu nunca dormi numa festa"],
   LEGENDAS_FOTO: ["A aniversariante mais linda 🖤","Parabéns! 🎂","Olha ela aí 😍","Musa do caos ⭐","Feliz aniversário! 🎉","Ícone. Lenda. Aniversariante. 💅"],
 };
 const FB_APP = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
@@ -605,7 +637,13 @@ function tally(r){
   return {counts,arr,total,tops:top>0?arr.filter(a=>a[1]===top).map(a=>a[0]):[],voters:Object.keys(vv)};
 }
 const roundsDue=r=>Math.floor(r.drawn.length/CONFIG.NUMEROS_POR_RODADA);
-const roundPending=r=>{ const v=r.vote; const active=v&&v.status!=='done'; return !active && roundsDue(r)>(r.st.roundsDone||0); };
+const DYN=[['rodada','🔥 Quem é mais provável (a cada 5 números)'],['anims','🎰 Animações aleatórias no sorteio'],['apelidos','🗯️ Apelidos dos números'],['suspense','😱 Suspense quando alguém está a 1 número'],
+  ['falso','🤡 Bingo falso irritado (avisos, pegadinhas e prenda)'],['reacoes','😂 Reações pelo celular'],['pegadinhas','😂 Pegadinhas (falso vencedor, número fantasma…)'],['sons','🔊 Mesa de sons'],
+  ['roleta','🎡 Roleta do caos'],['silencio','🤫 Silêncio!'],['karaoke','🎤 Karaokê relâmpago'],['eununca','🙋 Eu nunca…'],['duelo','⚔️ Duelo'],['veto','👑 Veto da aniversariante'],['pior','🐌 Pior sorte da noite (tela final)']];
+const dyn=k=>((R.meta&&R.meta.dyn)||{})[k]!==false;
+const roletaOpts=()=>R.meta.roleta?String(R.meta.roleta).split('\n').map(x=>x.trim()).filter(Boolean):CONFIG.ROLETA;
+const euNuncaList=()=>R.meta.eununca!=null?String(R.meta.eununca).split('\n').map(x=>x.trim()).filter(Boolean):CONFIG.EU_NUNCA;
+const roundPending=r=>{ if(!dyn('rodada')) return false; const v=r.vote; const active=v&&v.status!=='done'; return !active && roundsDue(r)>(r.st.roundsDone||0); };
 
 // ============ ARMAZENAMENTO (Firebase ou modo teste local) ============
 const P=new URLSearchParams(location.search);
@@ -647,7 +685,7 @@ const upd=o=>store.update(o).catch(e=>toast('⚠️ Erro ao salvar: '+esc(e.mess
 // ============ AÇÕES DO JOGO ============
 const Act={
   draw(n){ if(R.drawnSet.has(n)) return; const d=[...R.drawn,n];
-    upd({'state/drawn':d.join(','),'state/started':true,'state/showQR':false,'state/lastDraw':{n,t:Date.now()}}); },
+    upd({'state/drawn':d.join(','),'state/started':true,'state/showQR':false,'state/silence':null,'state/lastDraw':{n,t:Date.now()}}); },
   undo(){ if(!R.drawn.length) return; const d=R.drawn.slice(0,-1);
     upd({'state/drawn':d.length?d.join(','):null,'state/lastDraw':{n:d.length?d[d.length-1]:0,t:Date.now(),undo:true}}); },
   startGame(){ upd({'state/started':true,'state/showQR':false}); },
@@ -669,6 +707,7 @@ const Act={
     if(R.drawnSet.has(n)) return toast('Esse número já foi sorteado');
     const e=parseList(p['e'+ci]); if(!e.includes(n)) e.push(n);
     const o={[`players/${pid}/e${ci}`]:e.join(',')};
+    if(R.st.bonus&&R.st.bonus.pid===pid) Object.assign(o,{'state/bonus':null,'state/bonusDone':{pid,ci,n,why:R.st.bonus.why||'',t:Date.now()}});
     if(v&&v.status==='winner'&&v.winner===pid) Object.assign(o,{'state/vote/status':'done','state/vote/picked':`${ci}:${n}`,'state/vote/t':Date.now(),'state/roundsDone':Math.max(v.round||0,R.st.roundsDone||0)});
     upd(o); },
   confirmPrize(k,pid,spin){ upd({[`prizes/${k}/status`]:'confirmed',[`prizes/${k}/winner`]:pid,[`prizes/${k}/spin`]:spin||null,[`prizes/${k}/t`]:Date.now()}); },
@@ -684,6 +723,16 @@ const Act={
       if(left.length) o[`prizes/${p.k}/cands`]=left.join(','); else o[`prizes/${p.k}`]=pz.ign?{ign:pz.ign}:null; }
     const v=R.vote; if(v&&v.status==='winner'&&v.winner===pid){ o['state/vote/status']='open'; o['state/vote/winner']=null; o['state/vote/spin']=null; o['state/vote/t']=Date.now(); }
     upd(o); },
+  setDyn(k,v){ upd({[`meta/dyn/${k}`]:v}); },
+  fakeWin(){ const ps=Object.keys(R.players); Act.fx('fakewin',{pid:ps.length?pick(ps):null}); },
+  ghost(){ const left=[];for(let i=1;i<=75;i++) if(!R.drawnSet.has(i)) left.push(i); if(left.length) Act.fx('ghost',{n:pick(left)}); },
+  roleta(){ const o=roletaOpts(); if(o.length) Act.fx('roleta',{i:Math.floor(Math.random()*o.length)}); },
+  silence(on){ upd({'state/silence':on?Date.now():null}); },
+  duelStart(a,b){ upd({'state/duel':{id:rid(),a,b,status:'fight',t:Date.now()}}); },
+  duelWin(pid,prize){ const o={'state/duel/status':'done','state/duel/winner':pid,'state/duel/prize':!!prize,'state/duel/t':Date.now()}; if(prize) o['state/bonus']={pid,why:'duelo',t:Date.now()}; upd(o); },
+  duelEnd(){ upd({'state/duel':null}); },
+  veto(){ const n=R.drawn[R.drawn.length-1]; if(!n) return; const d=R.drawn.slice(0,-1);
+    upd({'state/drawn':d.length?d.join(','):null,'state/lastDraw':{n:d.length?d[d.length-1]:0,t:Date.now(),undo:true,veto:true},'state/vetoUsed':true,'state/fx':{type:'veto',n,t:Date.now()}}); },
   addPlayer(name){ const pid=rid(); upd({[`players/${pid}/name`]:name,[`players/${pid}/t`]:Date.now(),[`players/${pid}/semCel`]:true}); return pid; },
   resetAll(){ upd({'state':{audio:R.st.audio||null,showQR:true},'prizes':null,'votes':null,'claims':null,'players':null,'gone':null}); },
   reset(){ const o={'state':{audio:R.st.audio||null,showQR:true},'prizes':null,'votes':null,'claims':null};
@@ -717,6 +766,27 @@ function buildHostPanel(root){
         <button data-act="bankAdd">Salvar perguntas</button></div></details>
     </div></details>
     <details open><summary>🏆 Prêmios</summary><div class="in" data-dyn="prizes"></div></details>
+    <details open><summary>🎪 Brincadeiras</summary><div class="in">
+      <div data-need="pegadinhas" class="pzh"><b>😂 Pegadinhas</b>
+        <div class="row"><button data-act="fakewin" class="sm btn-pk">🏆 Falso vencedor</button><button data-act="ghost" class="sm btn-pu">👻 Número fantasma</button></div>
+        <div class="row"><button data-act="prank" data-v="tvoff" class="sm">📺 TV desligando</button><button data-act="prank" data-v="bsod" class="sm">🟦 Tela azul</button><button data-act="prank" data-v="semsinal" class="sm">📡 Sem sinal</button></div>
+        <div class="row"><button data-act="prank" data-v="update" class="sm">🔄 Atualizando</button><button data-act="prank" data-v="encerrado" class="sm">🛑 Bingo encerrado</button></div></div>
+      <div data-need="sons" class="pzh"><b>🔊 Mesa de sons (toca na TV)</b><div class="sgrid" data-dyn="sons"></div></div>
+      <div data-need="roleta" class="pzh"><b>🎡 Roleta do caos</b><button data-act="roleta" class="btn-pk">🎡 Girar a roleta</button>
+        <label class="mut" style="font-size:.8rem">Todas as opções da roleta (uma por linha):</label><textarea data-id="rol" style="min-height:150px;font-size:.85rem"></textarea>
+        <div class="row"><button data-act="rolSave" class="sm">💾 Salvar opções</button><button data-act="rolReset" class="sm btn-gh">Restaurar padrão</button></div>
+        <div class="row"><span class="mut" style="font-size:.8rem;flex:2">Girar sozinha a cada quantos números? (0 = só no botão)</span><input data-id="rolN" type="number" min="0" max="30" style="flex:1"></div></div>
+      <div data-need="silencio" class="pzh"><b>🤫 Silêncio</b><div data-dyn="sil"></div></div>
+      <div data-need="karaoke" class="pzh"><b>🎤 Karaokê relâmpago</b><select data-id="karT"></select>
+        <div class="row"><span class="mut" style="font-size:.8rem">Começa em (s)</span><input data-id="karS" type="number" min="0" value="0"><span class="mut" style="font-size:.8rem">Toca por (s)</span><input data-id="karD" type="number" min="3" value="12"></div>
+        <button data-act="kara" class="btn-pu">🎤 Tocar o trecho</button></div>
+      <div data-need="eununca" class="pzh"><b>🙋 Eu nunca…</b><div class="row"><input data-id="eun" placeholder="Eu nunca... (digite na hora)"><button data-act="eunShow" class="btn-pk" style="flex:0 0 auto">📺</button></div>
+        <button data-act="eunAdd" class="sm btn-gh">💾 Salvar na lista</button><div class="mut" style="font-size:.8rem">Toque numa frase para mostrar na TV:</div><div class="bank" data-dyn="eunList"></div></div>
+      <div data-need="duelo" class="pzh"><b>⚔️ Duelo (pedra, papel e tesoura)</b><div data-dyn="duel"></div></div>
+      <div data-need="veto" class="pzh"><b>👑 Veto da aniversariante (1× por partida)</b><div data-dyn="veto"></div></div>
+      <div class="mut" style="font-size:.8rem" data-dyn="offnote"></div>
+    </div></details>
+    <details><summary>🎛️ Liga/desliga dinâmicas</summary><div class="in"><div class="mut" style="font-size:.82rem">Desmarque o que não quiser usar. Vale na hora pra TV e pra todos os celulares.</div><div data-dyn="dyn"></div></div></details>
     <details><summary>🎵 Músicas</summary><div class="in">
       <div class="pzh" data-dyn="now"></div>
       <div class="row"><button data-act="ambPlay">▶️</button><button data-act="ambPause">⏸️</button><button data-act="ambNext">⏭️</button><button data-act="ambLoop" data-dyn="loop">🔁</button></div>
@@ -753,11 +823,22 @@ function buildHostPanel(root){
     </div></details>
   </div>`;
   const D=k=>root.querySelector(`[data-dyn="${k}"]`), I=k=>root.querySelector(`[data-id="${k}"]`);
+  const duelSel=new Set(); let duelPrize=true;
   const kwOf=()=>{ const k=(I('kw').value||'').trim().toUpperCase().slice(0,18); return k||null; };
+  const renderDuel=()=>{ const d=R.st.duel, el=D('duel'); if(!el) return;
+    if(d&&d.status==='fight') return setHTML(el,`<div class="pzh pend"><b>⚔️ ${esc(pname(R,d.a))} × ${esc(pname(R,d.b))}</b><label class="mut" style="font-size:.85rem"><input type="checkbox" data-id="duelPrize" ${duelPrize?'checked':''}> vencedor ganha 1 número antecipado</label>
+      <div class="mut" style="font-size:.8rem">Quem ganhou?</div><div class="row"><button class="btn-pk" data-act="duelWin" data-v="${d.a}">🏆 ${esc(pname(R,d.a))}</button><button class="btn-pk" data-act="duelWin" data-v="${d.b}">🏆 ${esc(pname(R,d.b))}</button></div><button class="sm btn-gh" data-act="duelEnd">Cancelar duelo</button></div>`);
+    if(R.st.bonus) return setHTML(el,`<div class="pzh done"><b>🏆 ${esc(pname(R,R.st.bonus.pid))}</b> está escolhendo o número antecipado…<div class="row"><button class="sm btn-pu" data-act="bonusFor">Escolher por ele(a)</button><button class="sm btn-gh" data-act="duelEnd">Fechar duelo</button></div></div>`);
+    setHTML(el,`<div class="mut" style="font-size:.8rem">Escolha 2 pessoas:</div><div class="row">${Object.entries(R.players).map(([pid,p])=>`<button class="sm ${duelSel.has(pid)?'btn-pk':''}" data-act="duelTog" data-v="${pid}">${duelSel.has(pid)?'✔ ':''}${esc(p.name)}</button>`).join('')||'<span class="mut">Ninguém na sala</span>'}</div>
+      <div class="row"><button class="sm btn-gh" data-act="duelRand">🎲 Sortear 2</button><button class="btn-pk" data-act="duelStart">⚔️ Começar duelo</button></div>${d&&d.status==='done'?'<button class="sm btn-gh" data-act="duelEnd">Tirar o duelo da TV</button>':''}`); };
   const renderWho=()=>setHTML(D('who'),Object.entries(R.players).map(([pid,p])=>`<button class="sm ${sel.has(pid)?'btn-pk':''}" data-act="tog" data-v="${pid}">${sel.has(pid)?'✔ ':''}${esc(p.name)}</button>`).join('')||'<span class="mut">Ninguém entrou ainda.</span>');
   let volT=null;
   root.addEventListener('input',e=>{ const s=e.target.closest('[data-vol]'); if(!s) return; clearTimeout(volT); volT=setTimeout(()=>Act.audio({[s.dataset.vol]:+s.value}),120); });
-  root.addEventListener('change',e=>{ const s=e.target.closest('[data-sel]'); if(s) Act.audio({[s.dataset.sel]:s.value||null}); });
+  root.addEventListener('change',e=>{ const s=e.target.closest('[data-sel]'); if(s) Act.audio({[s.dataset.sel]:s.value||null});
+    const dk=e.target.closest('[data-dynk]'); if(dk) Act.setDyn(dk.dataset.dynk,dk.checked);
+    if(e.target.matches('[data-id="rolN"]')) upd({'meta/roletaN':Math.max(0,parseInt(e.target.value,10)||0)});
+    if(e.target.matches('[data-id="duelPrize"]')) duelPrize=e.target.checked; });
+  root.addEventListener('input',e=>{ if(e.target.matches('[data-id="rol"]')) e.target._dirty=true; });
   root.addEventListener('click',async e=>{
     const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act, v=b.dataset.v;
     switch(a){
@@ -796,6 +877,28 @@ function buildHostPanel(root){
       case 'bday': Act.fx('bday'); toast('🎂 Parabéns na TV!'); break;
       case 'final': if(await confirmar('<h3>Mostrar a tela final da noite?</h3><p class="mut">Vencedores, mais caótico, mentiroso(a) do bingo e um parabéns no fim.</p>','🏁 Mostrar')) Act.fx('final'); break;
       case 'specialEnd': Act.fx('specialEnd'); break;
+      case 'fakewin': Act.fakeWin(); toast('🏆 Lá vai o falso vencedor 😂'); break;
+      case 'ghost': Act.ghost(); toast('👻 Número fantasma na TV (não vale!)'); break;
+      case 'prank': Act.fx('prank',{k:v}); break;
+      case 'sfx': Act.fx('sfx',{k:v}); break;
+      case 'roleta': Act.roleta(); break;
+      case 'rolSave': { const lines=I('rol').value.split('\n').map(x=>x.trim()).filter(Boolean); if(!lines.length) return toast('Coloque pelo menos uma opção'); upd({'meta/roleta':lines.join('\n')}); I('rol')._dirty=false; toast(`🎡 ${lines.length} opções salvas`); break; }
+      case 'rolReset': upd({'meta/roleta':null}); I('rol')._dirty=false; toast('Opções padrão restauradas'); break;
+      case 'sil': Act.silence(true); break;
+      case 'silEnd': Act.silence(false); break;
+      case 'falou': Act.fx('prenda',{pid:v}); break;
+      case 'kara': Act.fx('kara',{track:I('karT').value||null,start:+I('karS').value||0,dur:Math.max(3,+I('karD').value||12)}); break;
+      case 'eunShow': { const t=I('eun').value.trim(); if(!t) return toast('Escreva a frase 😉'); Act.fx('eununca',{text:t}); break; }
+      case 'eunAdd': { const t=I('eun').value.trim(); if(!t) return; upd({'meta/eununca':[...euNuncaList(),t].join('\n')}); I('eun').value=''; toast('💾 Salva na lista'); break; }
+      case 'eunUse': Act.fx('eununca',{text:euNuncaList()[+v]}); break;
+      case 'eunDel': { const l=euNuncaList(); l.splice(+v,1); upd({'meta/eununca':l.join('\n')}); break; }
+      case 'duelTog': duelSel.has(v)?duelSel.delete(v):(duelSel.size<2&&duelSel.add(v)); renderDuel(); break;
+      case 'duelRand': { const ps=shuffle(Object.keys(R.players)); duelSel.clear(); ps.slice(0,2).forEach(x=>duelSel.add(x)); renderDuel(); break; }
+      case 'duelStart': { if(duelSel.size!==2) return toast('Escolha 2 pessoas (ou 🎲 sorteie)'); const [a,b]=[...duelSel]; Act.duelStart(a,b); duelSel.clear(); break; }
+      case 'duelWin': if(await confirmar(`<h3>${esc(pname(R,v))} venceu o duelo?</h3>`,'🏆 Venceu!')) Act.duelWin(v,duelPrize); break;
+      case 'duelEnd': Act.duelEnd(); break;
+      case 'bonusFor': openPick(R.st.bonus.pid,true); break;
+      case 'veto': if(await confirmar(`<h3>👑 A aniversariante vai vetar o ${fmt(R.drawn[R.drawn.length-1])}?</h3><p class="mut">O número volta pro globo (devolva a bola de verdade também). Só dá pra usar 1 vez por partida.</p>`,'👑 VETAR','btn-pk')) Act.veto(); break;
       case 'start': Act.startGame(); break;
       case 'qr': Act.toggleQR(); break;
       case 'addP': { const n=I('newP').value.trim(); if(!n) return toast('Digite o nome 😉'); if(Object.values(R.players).some(p=>nrm(p.name)===nrm(n))&&!await confirmar(`<h3>Já tem alguém chamado ${esc(n)}. Adicionar mesmo assim?</h3>`,'Adicionar')) return;
@@ -844,6 +947,19 @@ function buildHostPanel(root){
     $$('[data-sel]',root).forEach(s=>{ const k=s.dataset.sel==='winSel'?'win':'round'; if(document.activeElement!==s){ setHTML(s,opts(k)); s.value=au[s.dataset.sel]||''; } });
     setHTML(D('fxList'),[...byK('win').map(t=>['🏆',t]),...byK('round').map(t=>['🔥',t])].map(([ic,t])=>`<div class="bq"><button class="sm" data-act="playFx" data-v="${t.id}">${ic} ${esc(t.n)}</button></div>`).join('')||'<div class="mut" style="font-size:.85rem">—</div>');
     $$('[data-vol]',root).forEach(s=>{ if(document.activeElement!==s) s.value=au[s.dataset.vol]??(s.dataset.vol==='amb'?.5:.8); });
+    // brincadeiras
+    $$('[data-need]',root).forEach(el=>el.classList.toggle('hidden',!dyn(el.dataset.need)));
+    const offs=DYN.filter(([k])=>!dyn(k)&&['pegadinhas','sons','roleta','silencio','karaoke','eununca','duelo','veto'].includes(k)).map(x=>x[1]);
+    setHTML(D('offnote'),offs.length?`Desligadas agora: ${offs.map(esc).join(' · ')} (ligue em 🎛️ Liga/desliga)`:'');
+    setHTML(D('dyn'),DYN.map(([k,l])=>`<label class="plr" style="cursor:pointer"><input type="checkbox" data-dynk="${k}" ${dyn(k)?'checked':''}> <span>${esc(l)}</span></label>`).join(''));
+    setHTML(D('sons'),SFX.map(([k,ic,l])=>`<button data-act="sfx" data-v="${k}"><span style="font-size:1.4rem">${ic}</span><span style="font-size:.72rem">${l}</span></button>`).join('')+byK('sfx').map(t=>`<button data-act="sfx" data-v="f:${t.id}"><span style="font-size:1.4rem">🔊</span><span style="font-size:.72rem">${esc(t.n)}</span></button>`).join(''));
+    const rol=I('rol'); if(document.activeElement!==rol&&!rol._dirty) rol.value=roletaOpts().join('\n');
+    const rn=I('rolN'); if(document.activeElement!==rn) rn.value=r.meta.roletaN||0;
+    const kt=I('karT'); if(document.activeElement!==kt){ const cur=kt.value; setHTML(kt,'<option value="">🎲 Trecho aleatório</option>'+byK('kara').map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join('')); kt.value=cur; }
+    setHTML(D('sil'),r.st.silence?`<div class="pzh pend"><b>🤫 Silêncio ativo!</b> Acaba no próximo número.<div class="mut" style="font-size:.8rem">Alguém falou? Toque no nome → PRENDA na TV:</div><div class="row">${Object.entries(r.players).map(([pid,p])=>`<button class="sm btn-rd" data-act="falou" data-v="${pid}">🗣️ ${esc(p.name)}</button>`).join('')}</div><button class="sm btn-gh" data-act="silEnd">Encerrar silêncio</button></div>`:'<button data-act="sil" class="btn-pk">🤫 Ativar silêncio até o próximo número</button>');
+    setHTML(D('eunList'),euNuncaList().map((q,i)=>`<div class="bq"><button class="sm" data-act="eunUse" data-v="${i}">▶ ${esc(q)}</button><button class="sm btn-gh" data-act="eunDel" data-v="${i}">✕</button></div>`).join('')||'<div class="mut" style="font-size:.85rem">Lista vazia.</div>');
+    renderDuel();
+    setHTML(D('veto'),r.st.vetoUsed?'<div class="mut">👑 Veto já usado nesta partida.</div>':last?`<button data-act="veto" class="btn-pk">👑 Vetar o ${fmt(last)}</button>`:'<div class="mut">Sorteie um número primeiro.</div>');
   }};
 }
 
@@ -863,11 +979,12 @@ function cardHTML(nums,res,opts={}){
   return h+'</div></div>';
 }
 function openPick(pid,forHost=false){
+  const why=R.st.bonus&&R.st.bonus.pid===pid?R.st.bonus.why:'';
   const p=R.players[pid]; if(!p) return;
   $('#pickOv')?.remove();
   const ov=document.createElement('div'); ov.id='pickOv'; ov.className='pov on'; ov.style.zIndex=75;
   const render=()=>{ const a=analyzePlayer(R.players[pid]||p,R.drawnSet);
-    ov.innerHTML=`<div class="wrap"><h2>${forHost?`Escolher por ${esc(p.name)}`:'🏆 Você venceu a rodada!'}</h2>
+    ov.innerHTML=`<div class="wrap"><h2>${forHost?`Escolher por ${esc(p.name)}`:why==='duelo'?'⚔️ Você venceu o duelo!':'🏆 Você venceu a rodada!'}</h2>
       <p class="mut" style="text-align:center;margin:8px 0 14px">Toque em <b>1 número ainda não sorteado</b> para marcar antecipado numa das cartelas.</p>
       <div class="cards">${a.cards.map((c,i)=>c?cardHTML(c,a.res[i],{title:'Cartela '+(i+1),pickable:true,ci:i,early:a.early[i]}):'<div class="cardw mut">Sem cartela</div>').join('')}</div>
       ${forHost?'<div class="wrap"><button class="btn-gh big" data-close>Fechar</button></div>':''}</div>`; };
@@ -902,9 +1019,9 @@ const Media={photos:[],bday:[],shown:[],people:{},heads:{},counts:{},
     this.people={}; for(const f of all.filter(f=>f.kind==='pp')){ const k=nrm(f.person); (this.people[k]||(this.people[k]={name:f.person,urls:[]})).urls.push(URL.createObjectURL(f.blob)); }
     const tr=k=>all.filter(f=>f.kind===k).sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(f=>({id:f.id,name:(f.name||'música').replace(/\.[^.]+$/,'').slice(0,60),blob:f.blob}));
     this.bday=all.filter(f=>f.kind==='bday').map(f=>URL.createObjectURL(f.blob));
-    Sound.setLists({amb:tr('amb'),win:tr('win'),round:tr('round'),bday:tr('bdaym')});
-    this.counts={photo:this.photos.length,amb:Sound.lists.amb.length,win:Sound.lists.win.length,round:Sound.lists.round.length,bday:this.bday.length,bdaym:Sound.lists.bday.length}; },
-  tracksMeta(){ const o={}; for(const k of ['amb','win','round','bday']) for(const t of Sound.lists[k]) o[t.id]={n:t.name,k}; return Object.keys(o).length?o:null; },
+    Sound.setLists({amb:tr('amb'),win:tr('win'),round:tr('round'),bday:tr('bdaym'),kara:tr('kara'),sfx:tr('sfx')});
+    this.counts={photo:this.photos.length,amb:Sound.lists.amb.length,win:Sound.lists.win.length,round:Sound.lists.round.length,bday:this.bday.length,bdaym:Sound.lists.bday.length,kara:Sound.lists.kara.length,sfx:Sound.lists.sfx.length}; },
+  tracksMeta(){ const o={}; for(const k of ['amb','win','round','bday','kara','sfx']) for(const t of Sound.lists[k]) o[t.id]={n:t.name,k}; return Object.keys(o).length?o:null; },
   links(){ try{return JSON.parse(localStorage.getItem('bingo_link')||'{}')}catch(e){return{}} },
   setLink(pid,tag){ const l=this.links(); l[pid]=tag; localStorage.setItem('bingo_link',JSON.stringify(l)); },
   tagFor(pid,r,dict=this.people){ const l=this.links()[pid]; if(l!==undefined) return l&&dict[nrm(l)]?nrm(l):null; const n=nrm(r.players[pid]?.name); if(!n) return null; if(dict[n]) return n;
@@ -936,7 +1053,7 @@ async function processHead(file){
   return {blob:await new Promise(r=>o.toBlob(r,'image/png')),hasBg};
 }
 
-const Sound={ctx:null,unlocked:false,amb:new window.Audio(),win:new window.Audio(),lists:{amb:[],win:[],round:[],bday:[]},urls:{},order:[],idx:0,curId:null,vAmb:.5,vFx:.8,playing:true,loop:false,winOn:false,trackSeen:null,nextSeen:null,wt:null,fading:false,
+const Sound={ctx:null,unlocked:false,amb:new window.Audio(),win:new window.Audio(),kar:new window.Audio(),sfxA:new window.Audio(),lists:{amb:[],win:[],round:[],bday:[],kara:[],sfx:[]},urls:{},order:[],idx:0,curId:null,vAmb:.5,vFx:.8,playing:true,loop:false,winOn:false,trackSeen:null,nextSeen:null,wt:null,fading:false,
   setLists(l){ Object.values(this.urls).forEach(u=>URL.revokeObjectURL(u)); this.urls={}; for(const k in l) l[k].forEach(t=>this.urls[t.id]=URL.createObjectURL(t.blob)); this.lists=l;
     this.order=shuffle(l.amb.map(t=>t.id)); this.idx=0;
     if(this.curId){ if(this.urls[this.curId]){ const pos=this.order.indexOf(this.curId); this.idx=pos; const t=this.amb.currentTime; this.amb.src=this.urls[this.curId]; this.amb.currentTime=t; if(this.playing&&this.unlocked) this.amb.play().catch(()=>{}); } else { this.amb.pause(); this.amb.removeAttribute('src'); this.curId=null; } }
@@ -964,8 +1081,29 @@ const Sound={ctx:null,unlocked:false,amb:new window.Audio(),win:new window.Audio
   tension(){ for(let i=0;i<16;i++) this.tone(110,.08,'square',i*.07,.08+i*.01); this.tone(220,.6,'sawtooth',1.15,.15); },
   fanfare(){ [523,659,784,1046].forEach((f,i)=>this.tone(f,.35,'square',i*.15,.14)); this.tone(1046,1,'square',.6,.16); this.tone(1318,1,'triangle',.6,.12); },
   alert(){ this.tone(880,.15,'square',0,.15); this.tone(880,.15,'square',.22,.15); },
+  noise(dur,when=0,o={}){ if(!this.ctx||!this.unlocked) return; const c=this.ctx, n=Math.max(1,Math.floor(c.sampleRate*dur)), b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=Math.random()*2-1; const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type=o.type||'lowpass'; f.frequency.value=o.freq||1000; f.Q.value=o.q||1;
+    const g=c.createGain(), t=c.currentTime+when; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime((o.vol||.3)*this.vFx,t+(o.attack||.005)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t+dur+.05); },
+  say(t,pitch=1,rate=1){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.pitch=pitch; u.rate=rate; u.volume=Math.min(1,this.vFx+.2); speechSynthesis.speak(u); }catch(e){} },
+  playSfx(k){ if(String(k).startsWith('f:')){ const u=this.urls[k.slice(2)]; if(u&&this.unlocked){ this.sfxA.src=u; this.sfxA.volume=Math.min(1,this.vFx); this.sfxA.currentTime=0; this.sfxA.play().catch(()=>{}); } return; }
+    switch(k){
+      case 'buzina': for(const t of [0,.45,.9]) for(const f of [466,554,698]) this.tone(f,.38,'sawtooth',t,.09,f*.92); break;
+      case 'tambor': for(let i=0;i<36;i++) this.noise(.06,i*.055,{type:'bandpass',freq:180+i*4,q:1.2,vol:.25+i*.012}); this.noise(1.4,2.05,{type:'highpass',freq:3000,vol:.45}); this.tone(70,.6,'sine',2.05,.4); break;
+      case 'aplausos': for(let i=0;i<160;i++) this.noise(.03,Math.random()*3.2,{type:'highpass',freq:1200+Math.random()*1500,vol:.18+Math.random()*.2}); break;
+      case 'trombone': this.fail(); break;
+      case 'uuuh': this.say('uuuuuuuuuuuuh',.5,.55); for(let i=0;i<4;i++) this.tone(260+i*12,1.4,'sine',0,.05,190); break;
+      case 'risada': this.say('rá rá rá rá rá rá rá!',1.5,1.3); break;
+      case 'grilo': for(let g=0;g<5;g++) for(let i=0;i<5;i++) this.tone(4300,.035,'sine',g*.8+i*.06,.12); break;
+      case 'sirene': for(let i=0;i<6;i++) this.tone(i%2?1000:700,.32,'square',i*.33,.1); break;
+      case 'explosao': this.noise(1.8,0,{type:'lowpass',freq:500,vol:.7,attack:.01}); this.tone(60,1.2,'sine',0,.5,30); break;
+      case 'rapaz': this.say('Rapaaaaaaaaaz!',.9,.7); break;
+      case 'tadaa': this.fanfare(); break;
+      case 'shh': this.noise(1.6,0,{type:'highpass',freq:2500,vol:.35,attack:.2}); break;
+    } },
   fail(){ [392,370,349].forEach((f,i)=>this.tone(f,.38,'sawtooth',i*.4,.14)); this.tone(330,1,'sawtooth',1.2,.14,250); },
 };
+const SFX=[['buzina','📯','Buzina'],['tambor','🥁','Tambor'],['aplausos','👏','Aplausos'],['trombone','🎺','Trombone triste'],['uuuh','😮','UUUUH'],['risada','😂','Risada'],['grilo','🦗','Grilo'],['sirene','🚨','Sirene'],['explosao','💥','Explosão'],['rapaz','🤯','Rapaaaz'],['tadaa','🎉','Tcharam'],['shh','🤫','Shhh']];
 Sound.amb.addEventListener('ended',()=>Sound.nextAmb(false));
 Sound.win.addEventListener('ended',()=>{Sound.winOn=false;Sound.vol()});
 
@@ -1002,10 +1140,12 @@ async function startTV(){
   <div class="ov" id="ovLobby"></div>
   <div class="ov" id="ovDraw"></div>
   <div class="ov" id="ovVote"></div>
+  <div class="ov" id="ovDuel" style="padding:0"></div>
   <div class="ov" id="ovBig"></div>
   <div class="ov" id="ovSpecial" style="z-index:55;padding:0"></div>
   <div id="ovPrank"></div>
   <div id="reacts"></div>
+  <div id="silBan" class="hidden">🤫 PROIBIDO FALAR até o próximo número — quem falar paga prenda!</div>
   <div class="drawer" id="tvDrawer">
     <div class="dr-h"><b>⚙️ Configurações da TV</b><button class="sm" id="drX">✕</button></div>
     <div class="dr-tabs"><button class="on" data-tab="cfg">Config</button><button data-tab="ctl">🎛️ Controle</button></div>
@@ -1031,6 +1171,9 @@ async function startTV(){
         <div class="hint">Música do parabéns (se não colocar, usa as de prêmio):</div>
         <input type="file" accept="audio/*" multiple id="inBdayM"><div class="row"><span class="hint" id="nBdayM"></span><button class="sm btn-gh" data-clear="bdaym">Limpar</button></div>
         <button class="sm btn-pu" id="cfgBdayTest">▶ Testar parabéns (clique na TV pra fechar)</button></div>
+      <div class="fld"><label>🎤 Trechos do karaokê relâmpago (músicas pra galera continuar cantando)</label><input type="file" accept="audio/*" multiple id="inKara"><div class="row"><span class="hint" id="nKara"></span><button class="sm btn-gh" data-clear="kara">Limpar</button></div>
+        <div class="hint">Pode ser a música inteira: no controle você escolhe em que segundo começa e quanto tempo toca.</div></div>
+      <div class="fld"><label>🔊 Sons extras da mesa de sons (opcional — vira botão no controle)</label><input type="file" accept="audio/*" multiple id="inSfx"><div class="row"><span class="hint" id="nSfx"></span><button class="sm btn-gh" data-clear="sfx">Limpar</button></div></div>
       <div class="fld"><label>🗯️ Apelidos dos números (aparecem escrachados quando o número sai)</label>
         <textarea id="cfgApel" style="min-height:170px;font-size:.82rem"></textarea>
         <div class="row"><button class="sm" id="cfgApelS">💾 Salvar apelidos</button><button class="sm btn-gh" id="cfgApelR">Restaurar padrão</button></div>
@@ -1065,6 +1208,7 @@ async function startTV(){
     for(const f of fs){ const blob=(kind==='photo'||kind==='bday')?await shrinkImage(f):f; await IDB.add({id:kind+'_'+rid(),kind,name:f.name,blob}); }
     input.value=''; await Media.load(); afterLoad(); toast('✅ Pronto!'); };
   $('#inPhoto').onchange=e=>addFiles(e.target,'photo'); $('#inAmb').onchange=e=>addFiles(e.target,'amb'); $('#inWin').onchange=e=>addFiles(e.target,'win'); $('#inRound').onchange=e=>addFiles(e.target,'round');
+  $('#inKara').onchange=e=>addFiles(e.target,'kara'); $('#inSfx').onchange=e=>addFiles(e.target,'sfx');
   $('#inBday').onchange=e=>addFiles(e.target,'bday'); $('#inBdayM').onchange=e=>addFiles(e.target,'bdaym');
   $('#cfgNome').value=localStorage.getItem('bingo_nome_aniv')||''; $('#cfgNome').onchange=e=>localStorage.setItem('bingo_nome_aniv',e.target.value.trim());
   $('#cfgBdayTest').onclick=()=>{ localStorage.setItem('bingo_nome_aniv',$('#cfgNome').value.trim()); $('#tvDrawer').classList.remove('on'); Sound.unlock(); startBday(); };
@@ -1086,7 +1230,7 @@ async function startTV(){
   $('#ppList').addEventListener('change',e=>{ const s=e.target.closest('[data-link]'); if(!s) return; Media.setLink(s.dataset.link,s.value); renderPP(true); });
   $$('[data-clear]').forEach(b=>b.onclick=async()=>{ if(await confirmar('<h3>Remover todos os arquivos deste tipo?</h3>','Remover','btn-rd')){ await IDB.clear(b.dataset.clear); await Media.load(); afterLoad(); } });
   let tvVolT=null; $$('[data-tvvol]').forEach(s=>s.oninput=()=>{ clearTimeout(tvVolT); tvVolT=setTimeout(()=>Act.audio({[s.dataset.tvvol]:+s.value}),120); });
-  function refreshCounts(){ const c=Media.counts||{}; $('#nPhoto').textContent=`${c.photo||0} foto(s)`; $('#nAmb').textContent=`${c.amb||0} música(s)`; $('#nWin').textContent=`${c.win||0} música(s)`; $('#nRound').textContent=`${c.round||0} música(s)`; $('#nBday').textContent=`${c.bday||0} foto(s)`; $('#nBdayM').textContent=`${c.bdaym||0} música(s)`; }
+  function refreshCounts(){ const c=Media.counts||{}; $('#nPhoto').textContent=`${c.photo||0} foto(s)`; $('#nAmb').textContent=`${c.amb||0} música(s)`; $('#nWin').textContent=`${c.win||0} música(s)`; $('#nRound').textContent=`${c.round||0} música(s)`; $('#nBday').textContent=`${c.bday||0} foto(s)`; $('#nBdayM').textContent=`${c.bdaym||0} música(s)`; $('#nKara').textContent=`${c.kara||0} trecho(s)`; $('#nSfx').textContent=`${c.sfx||0} som(ns)`; }
   await Media.load(); refreshCounts();
   $('#btnStart').onclick=()=>{ Sound.unlock(); document.documentElement.requestFullscreen?.().catch(()=>{}); $('#ovStart').classList.remove('on'); };
   document.addEventListener('keydown',e=>{ if(e.target.matches('input,textarea')) return; if(e.key==='s'||e.key==='S') $('#tvDrawer').classList.toggle('on'); if(e.key==='f'||e.key==='F') document.documentElement.requestFullscreen?.().catch(()=>{}); });
@@ -1144,14 +1288,15 @@ function tvOnRoom(room){
   const an=analyzeAll(r);
   const nearKeys=new Set(); for(const [pid,a] of Object.entries(an)) for(const p of PRIZES){ if(r.prizes[p.k]?.status==='confirmed') continue; if(a[p.k]===1) nearKeys.add(pid+':'+p.k); }
   const first=!TV.seen;
-  if(first){ TV.seen={draw:st.lastDraw?.t||0,fx:st.fx?.t||0,claims:{...r.claims},prizes:Object.fromEntries(PRIZES.map(p=>[p.k,r.prizes[p.k]?.status||''])),vote:'',near:nearKeys,due:roundsDue(r),players:new Set(Object.keys(r.players)),reacts:Object.fromEntries(Object.entries(room.reacts||{}).map(([k,x])=>[k,x?.t||0]))}; }
+  if(first){ TV.seen={draw:st.lastDraw?.t||0,fx:st.fx?.t||0,claims:{...r.claims},prizes:Object.fromEntries(PRIZES.map(p=>[p.k,r.prizes[p.k]?.status||''])),vote:'',near:nearKeys,due:roundsDue(r),players:new Set(Object.keys(r.players)),reacts:Object.fromEntries(Object.entries(room.reacts||{}).map(([k,x])=>[k,x?.t||0])),sil:!!st.silence,duel:'',bonus:st.bonusDone?.t||0}; }
   const S=TV.seen;
   // novos jogadores
   for(const pid of Object.keys(r.players)) if(!S.players.has(pid)){ S.players.add(pid); if(!first) toast(`🖤 <b>${esc(r.players[pid].name)}</b> entrou no caos!`,3000,'pu'); }
   // sorteio
   if(st.lastDraw&&st.lastDraw.t>S.draw){ S.draw=st.lastDraw.t;
-    if(st.lastDraw.undo){ TV.pendingAnim.clear(); toast('↩️ Último número desfeito',2500); }
-    else { const n=st.lastDraw.n; TV.pendingAnim.add(n); enqueue(()=>animDraw(n)); } }
+    if(st.lastDraw.undo){ TV.pendingAnim.clear(); if(!st.lastDraw.veto) toast('↩️ Último número desfeito',2500); }
+    else { const n=st.lastDraw.n; TV.pendingAnim.add(n); enqueue(()=>animDraw(n));
+      const N=+(r.meta.roletaN||0); if(!first&&dyn('roleta')&&N>0&&r.drawn.length%N===0) enqueue(()=>spinRoleta(Math.floor(Math.random()*roletaOpts().length))); } }
   // detecção de prêmios (TV é o juiz)
   tvDetect(r,an);
   // rodada especial chegou
@@ -1162,7 +1307,12 @@ function tvOnRoom(room){
   // gritos de bingo
   for(const [pid,t] of Object.entries(r.claims)) if(t>(S.claims[pid]||0)){ S.claims[pid]=t; if(!first) enqueue(()=>showClaim(pid)); }
   // reações dos celulares
-  for(const [pid,x] of Object.entries(room.reacts||{})){ if(!x||x.t<=(S.reacts[pid]||0)) continue; S.reacts[pid]=x.t; if(!first&&Date.now()-x.t<15000) spawnReact(x.e,pname(r,pid)); }
+  for(const [pid,x] of Object.entries(room.reacts||{})){ if(!x||x.t<=(S.reacts[pid]||0)) continue; S.reacts[pid]=x.t; if(!first&&dyn('reacoes')&&Date.now()-x.t<15000) spawnReact(x.e,pname(r,pid)); }
+  // silêncio
+  const sil=!!st.silence; $('#silBan').classList.toggle('hidden',!sil);
+  if(sil!==S.sil){ S.sil=sil; if(!first){ if(sil) enqueue(async()=>{ const ov=$('#ovBig'); ov.innerHTML=`<div class="fface">🤫</div><div class="ftitle" style="color:var(--yl)">SILÊNCIO!</div><div class="fmsg">PROIBIDO FALAR até o próximo número.<br>Quem falar paga prenda 😈</div>`; Sound.playSfx('shh'); await showFor(ov,4500); }); else toast('😮‍💨 Pode falar de novo!',3500,'big'); } }
+  // número antecipado ganho fora da rodada (duelo)
+  if(st.bonusDone&&st.bonusDone.t>S.bonus){ S.bonus=st.bonusDone.t; if(!first){ const b=st.bonusDone; enqueue(async()=>{ const ov=$('#ovBig'); ov.innerHTML=`<div class="mk" style="font-size:5vh">😈 ${esc(pname(R,b.pid))} marcou antecipado${b.why==='duelo'?' (prêmio do duelo)':''}</div><div class="pop" style="margin:3vh 0">${ballHTML(b.n,'--s:34vh')}</div><div class="pz-title">${fmt(b.n)} · CARTELA ${b.ci+1}</div>`; Sound.ding(); await showFor(ov,6500); }); } }
   // efeitos
   if(st.fx&&st.fx.t>S.fx){ S.fx=st.fx.t; if(!first) handleFx(st.fx); }
   // alertas "falta 1"
@@ -1173,6 +1323,7 @@ function tvOnRoom(room){
   $$('[data-tvvol]').forEach(s=>{ if(document.activeElement!==s) s.value=(st.audio||{})[s.dataset.tvvol]??(s.dataset.tvvol==='amb'?.5:.8); });
   // votação
   tvVote(r,first);
+  tvDuel(r,first);
   renderTV(an);
   const sig=Object.entries(r.players).map(([k,p])=>k+p.name).join('|'); if(sig!==TV.ppSig){ TV.ppSig=sig; renderPP(); }
   TV.host&&TV.host.update();
@@ -1201,7 +1352,7 @@ function renderTV(an){
   setHTML($('#tvLast'),last?ballHTML(last):`<div class="empty mk">Aguardando o primeiro número…</div>`);
   setHTML($('#tvHist'),shown.slice(-6,-1).reverse().map(n=>ballHTML(n)).join(''));
   const pend=roundPending(r), faltam=CONFIG.NUMEROS_POR_RODADA-(r.drawn.length%CONFIG.NUMEROS_POR_RODADA);
-  const rd=$('#tvRound'); rd.classList.toggle('due',pend);
+  const rd=$('#tvRound'); rd.classList.toggle('due',pend); rd.classList.toggle('hidden',!dyn('rodada'));
   setHTML(rd,pend?`<b>🔥 RODADA ESPECIAL!</b>Quem é mais provável…?`:`Rodada especial em<b>${faltam} número${faltam>1?'s':''}</b>`);
   const joinURL=baseURL()+`?sala=${TV.code}`+dbQS();
   if($('#tvQRs')._u!==joinURL){ $('#tvQRs')._u=joinURL; $('#tvQRs').innerHTML=qrSVG(joinURL)+`<div>Chegou agora?<br>Escaneia e entra!<b>${TV.code}</b></div>`; }
@@ -1243,7 +1394,7 @@ function renderTV(an){
 function apelMap(){ const t=MODE==='tv'?localStorage.getItem('bingo_apelidos'):null; if(t==null) return CONFIG.APELIDOS; const m={};
   t.split('\n').forEach(l=>{ const mm=l.match(/^\s*(\d{1,2})\s*[=:\-–]\s*(.+)$/); if(mm&&+mm[1]>=1&&+mm[1]<=75) m[+mm[1]]=mm[2].trim(); }); return m; }
 const apelText=m=>Object.keys(m).map(Number).sort((a,b)=>a-b).map(k=>`${k} = ${m[k]}`).join('\n');
-const numPhrase=n=>apelMap()[n]||'';
+const numPhrase=n=>dyn('apelidos')?(apelMap()[n]||''):'';
 const noEmoji=t=>String(t).replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}‍️]/gu,'').trim();
 const DRAW_STYLES=['globo','gaiola','slot','colagem','ar'];
 function drawIntro(style,n){
@@ -1282,7 +1433,11 @@ function drawIntro(style,n){
 async function animDraw(n){
   const ov=$('#ovDraw'), fast=Q.length>0, L=LETRAS[colOf(n)];
   let style='globo';
-  if(!fast){ const pool=DRAW_STYLES.filter(x=>x!==TV.lastStyle); style=pick(pool); TV.lastStyle=style; }
+  if(!fast&&dyn('anims')){ const pool=DRAW_STYLES.filter(x=>x!==TV.lastStyle); style=pick(pool); TV.lastStyle=style; }
+  if(!fast&&dyn('suspense')){ const prev=new Set(R.drawn.filter(x=>x!==n)), names=[];
+    for(const p of Object.values(R.players)){ const a=analyzePlayer(p,prev); if(PRIZES.some(z=>R.prizes[z.k]?.status!=='confirmed'&&a[z.k]===1)) names.push(p.name); }
+    if(names.length){ ov.innerHTML=`<div class="dstage" style="flex-direction:column;background:#000d"><div class="fface" style="animation:pulse .5s infinite">😱</div><div class="ftitle" style="color:var(--yl)">ESSE NÚMERO PODE DECIDIR TUDO…</div><div class="fmsg">${names.map(esc).join(', ')} ${names.length>1?'estão':'está'} a UM número!</div></div>`;
+      ov.classList.add('on'); Sound.playSfx('tambor'); await sleep(3000); } }
   const it=drawIntro(style,n);
   ov.innerHTML=it.html; ov.classList.add('on'); it.sfx();
   await sleep(fast?700:it.ms);
@@ -1303,6 +1458,15 @@ function handleFx(fx){
   else if(fx.type==='bday') startBday();
   else if(fx.type==='final') runFinal();
   else if(fx.type==='specialEnd') endSpecial();
+  else if(fx.type==='fakewin') enqueue(()=>fakeWinScene(fx.pid));
+  else if(fx.type==='ghost') enqueue(()=>ghostDraw(fx.n));
+  else if(fx.type==='prank') enqueue(()=>prank(fx.k));
+  else if(fx.type==='sfx'){ Sound.playSfx(fx.k); const s=SFX.find(x=>x[0]===fx.k); spawnReact(s?s[1]:'🔊',s?s[2]:'som'); }
+  else if(fx.type==='roleta') enqueue(()=>spinRoleta(fx.i));
+  else if(fx.type==='prenda') enqueue(()=>prendaScene(pname(R,fx.pid)));
+  else if(fx.type==='kara') enqueue(()=>karaoke(fx.track,fx.start,fx.dur));
+  else if(fx.type==='eununca') enqueue(()=>euNunca(fx.text));
+  else if(fx.type==='veto') enqueue(()=>vetoScene(fx.n));
 }
 async function showPhoto(cap,ms=8000){
   const u=Media.nextPhoto(); if(!u){ toast('📸 Nenhuma foto carregada na TV (⚙️ → Fotos)',4000); return; }
@@ -1349,16 +1513,91 @@ async function showClaim(pid){
   const real=PRIZES.some(p=>{const pz=R.prizes[p.k]; return (pz?.status==='pending'&&pz.cands.split(',').some(c=>c.startsWith(pid+':')))||(pz?.status!=='confirmed'&&a[p.k]===0)});
   if(real){ $('#clv').innerHTML='<b style="color:var(--gr);font-size:5vh">🔎 Parece que é sério! Conferindo…</b>'; Sound.ding(); await showFor(ov,4500); return; }
   const k=(R.st.falseN||0)+1; upd({'state/falseN':k,[`players/${pid}/falsos`]:(R.players[pid]?.falsos||0)+1});
-  const st=falsoStep(k,name);
+  const st=dyn('falso')?falsoStep(k,name):{face:'🤡',title:'BINGO FALSO!',msg:'Olha essa cartela direito 😂',prank:null,prenda:false};
   const miss=PRIZES.filter(p=>R.prizes[p.k]?.status!=='confirmed'&&a[p.k]!=null).map(p=>`${p.ico} falta ${a[p.k]}`).join(' · ');
   ov.innerHTML=`<div class="fface">${st.face}</div><div class="ftitle">${esc(st.title)}</div><div class="fmsg">${esc(st.msg)}</div>
     <div class="vsub mut" style="font-size:2.6vh;margin-top:2vh">${esc(name)}: ${miss||'nem cartela tem 😂'}</div><div class="fcount">BINGOS FALSOS NA FESTA: ${k}</div>`;
   ov.classList.add('on'); Sound.fail(); if(k>=3) setTimeout(()=>Sound.alert(),1600);
   await showFor(ov,st.prank?4200:5500);
   if(st.prank) await prank(st.prank);
-  if(st.prenda){ ov.innerHTML=`<div class="pz-big shake">🎁</div><div class="ftitle" style="color:var(--yl)">PRENDA!</div><div class="pz-name" style="font-size:10vh">${esc(name)}</div>
+  if(st.prenda) await prendaScene(name);
+}
+async function prendaScene(name){ const ov=$('#ovBig'); ov.innerHTML=`<div class="pz-big shake">🎁</div><div class="ftitle" style="color:var(--yl)">PRENDA!</div><div class="pz-name" style="font-size:10vh">${esc(name)}</div>
       <div class="msg-big" style="font-size:6vh;margin-top:3vh">Pague uma prenda que a aniversariante escolher 😈</div>`;
-    ov.classList.add('on'); Confetti.burst(200); Sound.fanfare(); await showFor(ov,11000); }
+  ov.classList.add('on'); Confetti.burst(200); Sound.fanfare(); await showFor(ov,11000); }
+async function fakeWinScene(pid){
+  const ov=$('#ovBig'), name=pid&&R.players[pid]?pname(R,pid):'ALGUÉM';
+  ov.innerHTML=`<div class="pz-big pop">🥇</div><div class="pz-title">TEMOS UM VENCEDOR!!!</div><div class="pz-name pop">${esc(name)}</div><div class="vsub">CARTELA CHEIA 🎉🎉🎉</div>`;
+  ov.classList.add('on'); Confetti.burst(280); Sound.playWin('win',R.st.audio?.winSel,6000); await sleep(5200);
+  Sound.stopWin(); Sound.tone(900,.25,'sawtooth',0,.2,100);
+  ov.innerHTML=`<div class="fface">😂</div><div class="ftitle" style="color:var(--yl)">…MENTIRA!</div><div class="fmsg">Pegadinha do Bingo do Caos. Continuem jogando 🤡</div>`; Sound.fail(); await showFor(ov,5000);
+}
+async function ghostDraw(n){
+  const ov=$('#ovDraw'), L=LETRAS[colOf(n)], it=drawIntro(dyn('anims')?pick(DRAW_STYLES):'globo',n);
+  ov.innerHTML=it.html; ov.classList.add('on'); it.sfx(); await sleep(it.ms);
+  ov.innerHTML=`<div class="drawn-big"><div class="pop">${ballHTML(n)}</div><div class="lab">${L} · ${n}</div></div>`; Sound.ding(); if(TV.voz) speak(`${L}, ${n}`);
+  await sleep(2600);
+  ov.innerHTML=`<div class="drawn-big"><div class="ghostfall">${ballHTML(n,'--s:30vh')}</div><div class="ftitle" style="color:var(--yl)">OPS… ESCORREGOU 🫣</div><div class="fmsg">A bola caiu de volta no globo. NÃO VALE! Quem marcou, desmarca 😂👻</div></div>`;
+  Sound.tone(700,1.1,'sine',0,.2,120); setTimeout(()=>Sound.fail(),900); await sleep(5500); ov.classList.remove('on');
+}
+function roletaSVG(opts){
+  const n=opts.length, seg=360/n, W=['#ff2e93','#ffd23f','#22d3ee','#a855f7','#a3ff3b','#ff8a3d','#f6f6f6','#38bdf8']; let ps='',tx='';
+  opts.forEach((o,i)=>{ const a0=(i*seg-90)*Math.PI/180, a1=((i+1)*seg-90)*Math.PI/180;
+    ps+=`<path d="M100,100 L${100+98*Math.cos(a0)},${100+98*Math.sin(a0)} A98,98 0 ${seg>180?1:0} 1 ${100+98*Math.cos(a1)},${100+98*Math.sin(a1)} Z" fill="${W[i%W.length]}" stroke="#fff" stroke-width="1.2"/>`;
+    const lab=noEmoji(o), t=lab.length>20?lab.slice(0,19)+'…':lab;
+    tx+=`<text transform="rotate(${(i+.5)*seg-90} 100 100) translate(191 100)" font-family="Bungee,sans-serif" font-size="${n>10?4.6:5.4}" fill="#111" text-anchor="end" dominant-baseline="middle">${esc(t)}</text>`; });
+  return `<svg viewBox="0 0 200 200"><g id="whl" style="transform-origin:100px 100px;transition:transform 5.6s cubic-bezier(.12,.62,.08,1)">${ps}${tx}</g><circle cx="100" cy="100" r="99" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="100" cy="100" r="13" fill="#111" stroke="#fff" stroke-width="2.5"/><text x="100" y="101" font-size="12" text-anchor="middle" dominant-baseline="middle">😈</text></svg>`;
+}
+async function spinRoleta(idx){
+  const opts=roletaOpts(); if(!opts.length) return; if(idx==null||idx>=opts.length) idx=Math.floor(Math.random()*opts.length);
+  const ov=$('#ovBig'), seg=360/opts.length;
+  ov.innerHTML=`<div class="pscene col" style="justify-content:center;gap:3vh"><div class="rays"></div><div class="fin-h" style="font-size:6vh">🎡 ROLETA DO CAOS</div><div class="wheelbox"><div class="wptr">▼</div>${roletaSVG(opts)}</div></div>`;
+  ov.classList.add('on'); await sleep(120);
+  const fin=360*6-(idx+.5)*seg+(Math.random()-.5)*seg*.5; $('#whl').style.transform=`rotate(${fin}deg)`;
+  for(let k=0;k<34;k++){ const t=5.4*(1-Math.pow(1-k/34,2.3)); Sound.tone(1200,.025,'square',t,.08); }
+  await sleep(5900);
+  ov.innerHTML=`<div class="pscene col" style="justify-content:center;gap:4vh"><div class="rays"></div><div class="fin-h">🎡 A ROLETA MANDOU:</div><div class="rres">${esc(opts[idx])}</div></div>`;
+  Confetti.burst(200); Sound.fanfare(); await showFor(ov,9000);
+}
+async function karaoke(track,start,dur){
+  const list=Sound.lists.kara; const id=track&&Sound.urls[track]?track:(list.length?pick(list).id:null);
+  if(!id){ toast('🎤 Nenhum trecho de karaokê carregado (⚙️ da TV)',4500); return; }
+  const ov=$('#ovBig'), wasAmb=!Sound.amb.paused; Sound.amb.pause(); Sound.stopWin();
+  ov.innerHTML=`<div class="pz-title">🎤 KARAOKÊ RELÂMPAGO</div><div class="eq">${'<i></i>'.repeat(10)}</div><div class="fmsg">Prestem atenção… quando a música parar, VOCÊS continuam! 🎶</div>`; ov.classList.add('on');
+  const a=Sound.kar; a.src=Sound.urls[id]; a.volume=Math.min(1,Math.max(.3,Sound.vFx));
+  await new Promise(r=>{ a.onloadedmetadata=r; setTimeout(r,1500); }); try{ a.currentTime=start||0; }catch(e){} a.play().catch(()=>{});
+  await sleep((dur||12)*1000); a.pause(); Sound.tone(900,.3,'sawtooth',0,.25,90);
+  ov.innerHTML=`<div class="mic">🎤</div><div class="ftitle" style="color:var(--yl)">CONTINUEM!!!</div><div class="fmsg">Agora é com a galera 🎶😂</div><div class="kcd" id="kcd">15</div>`;
+  for(let s=15;s>0;s--){ const e=$('#kcd'); if(e) e.textContent=s; await sleep(1000); }
+  ov.classList.remove('on'); if(wasAmb&&Sound.playing) Sound.playAmb();
+}
+async function euNunca(text){
+  const ov=$('#ovBig'), t=String(text||'').replace(/^\s*eu\s+nunca\s*/i,'');
+  ov.innerHTML=`<div class="vq-k">🙋 EU NUNCA…</div><div class="vq pop">${esc(t)}</div><div class="mk" style="font-size:4vh">Quem já fez, levanta a mão! (ou bebe 🍷)</div><div class="hands">🙋‍♀️🙋🙋‍♂️🙋‍♀️🙋</div>`;
+  Sound.ding(); await showFor(ov,14000);
+}
+async function vetoScene(n){
+  const ov=$('#ovBig');
+  ov.innerHTML=`<div class="vetobox">${ballHTML(n,'--s:40vh')}<div class="vstamp">VETADO 👑</div></div><div class="ftitle" style="color:var(--yl);margin-top:3vh">PELA ANIVERSARIANTE</div><div class="fmsg">O ${fmt(n)} volta pro globo. Quem marcou, desmarca! 👑</div>`;
+  ov.classList.add('on'); Sound.playSfx('tambor'); setTimeout(()=>{ Sound.playSfx('explosao'); Confetti.burst(120); },1000); await showFor(ov,8500);
+}
+function tvDuel(r,first){
+  const d=r.st.duel, key=d?d.id+':'+d.status:'', ov=$('#ovDuel'); if(key===TV.seen.duel) return; TV.seen.duel=key;
+  if(!d){ ov.classList.remove('on'); return; }
+  if(d.status==='fight'){
+    ov.innerHTML=`<div class="pscene point" style="--bs:15vh"><div class="rays"></div><div class="ptitle"><span>⚔️ DUELO</span> DO CAOS</div>
+      <div class="dside l"><div class="pav big">${avatarHTML(d.a,r)}</div><div class="plabel big">${esc(pname(r,d.a))}</div></div><div class="vs">VS</div>
+      <div class="dside r"><div class="pav big">${avatarHTML(d.b,r)}</div><div class="plabel big">${esc(pname(r,d.b))}</div></div><div class="dcd" id="dcd"></div></div>`;
+    ov.classList.add('on'); if(first) $('#dcd').textContent='✊✋✌️'; else duelCount(key); }
+  else if(d.status==='done'){ const w=d.winner;
+    ov.innerHTML=`<div class="pscene col" style="justify-content:center"><div class="rays"></div><div class="fin-big">K.O.! 💥</div><div class="pav big" style="margin-top:12vh">${avatarHTML(w,r)}</div><div class="plabel big" style="font-size:6vh">${esc(pname(r,w))} VENCEU! 🏆</div>${d.prize?'<div class="bd-name" style="font-size:4.5vh;margin-top:1vh">ganhou 1 número antecipado! 📱😈</div>':''}</div>`;
+    ov.classList.add('on'); if(!first){ Sound.playSfx('explosao'); setTimeout(()=>Sound.fanfare(),500); Confetti.burst(200); }
+    setTimeout(()=>{ if(TV.seen.duel===key) ov.classList.remove('on'); },8000); }
+}
+async function duelCount(key){
+  const el=$('#dcd'); Sound.playSfx('tambor'); await sleep(2300);
+  for(const t of ['PEDRA… ✊','PAPEL… ✋','TESOURA… ✌️','JÁ!!!']){ if(TV.seen.duel!==key) return; el.innerHTML=`<span class="pop" style="display:inline-block">${t}</span>`; Sound.tone(t==='JÁ!!!'?1046:520,.25,'square',0,.25); await sleep(900); }
+  await sleep(1500); if(TV.seen.duel===key&&$('#dcd')) $('#dcd').innerHTML='<span style="font-size:4.5vh">Quem ganhou? 👀</span>';
 }
 async function prank(kind){
   const el=$('#ovPrank'), wasAmb=!Sound.amb.paused; Sound.amb.pause(); Sound.stopWin(); try{speechSynthesis.cancel()}catch(e){}
@@ -1422,6 +1661,8 @@ async function runFinal(){
     o.innerHTML=h?puppetScene(caos[1].name,h,'',`CAOS`,{qk:'🔥 A PESSOA MAIS CAÓTICA DA NOITE',stamp:`APONTADO(A) ${caos[1].apont}× 🔥`,sub:'Foi quem mais levou dedo na cara essa noite 😂'})
       :scene(`<div class="fin-h">🔥 A PESSOA MAIS CAÓTICA DA NOITE</div><div class="fin-big">${esc(caos[1].name)}</div><div class="bd-name">apontado(a) ${caos[1].apont} vez(es)!</div>`);
     Confetti.burst(160); Sound.alert(); await sleep(9000); if(!alive()) return; }
+  if(dyn('pior')){ const an=analyzeAll(r), lst=Object.entries(an).filter(([,a])=>a.n).sort((a,b)=>a[1].pct-b[1].pct);
+    if(lst.length>1){ const [wp,wa]=lst[0]; o.innerHTML=scene(`<div class="fin-h">🐌 A PIOR SORTE DA NOITE</div><div class="fin-cards"><div class="fcard" style="width:30vw">${face(wp)}<div class="nm">${esc(pname(r,wp))}</div><div class="pz">SÓ ${wa.pct}% DA CARTELA MARCADA</div></div></div><div class="bd-name" style="margin-top:3vh">Prêmio de consolação: um abraço 🫂</div>`); Sound.fail(); await sleep(7000); if(!alive()) return; } }
   const liar=Object.entries(r.players).filter(([,p])=>p.falsos).sort((a,b)=>b[1].falsos-a[1].falsos)[0];
   if(liar){ o.innerHTML=scene(`<div class="fin-h">🤡 MENTIROSO(A) DO BINGO</div><div class="fin-cards"><div class="fcard" style="width:30vw">${face(liar[0])}<div class="nm">${esc(liar[1].name)}</div><div class="pz">${liar[1].falsos} BINGO(S) FALSO(S)</div></div></div>`); Sound.fail(); await sleep(7000); if(!alive()) return; }
   o.innerHTML=scene(`<div class="fin-h">📊 A NOITE EM NÚMEROS</div><div class="fin-stats"><div><b>${r.drawn.length}</b><span>números sorteados</span></div><div style="animation-delay:.3s"><b>${r.st.roundsDone||0}</b><span>rodadas de "quem é mais provável"</span></div><div style="animation-delay:.6s"><b>${r.st.falseN||0}</b><span>bingos falsos 🤡</span></div><div style="animation-delay:.9s"><b>${Object.keys(r.players).length}</b><span>pessoas no caos</span></div></div>`);
@@ -1576,6 +1817,8 @@ function phOnRoom(){
   for(const p of PRIZES){ const pz=r.prizes[p.k]||{}, s=pz.status||''; if(s!==S.prizes[p.k]){ S.prizes[p.k]=s; if(!first&&s==='confirmed'){
     if(pz.winner===ME) celePhone(p); else toast(`${p.ico} <b>${esc(pname(r,pz.winner))}</b> ganhou ${p.nome}!`,5000); } } }
   phVote(first);
+  if(r.st.bonus&&r.st.bonus.pid===ME&&!$('#pickOv')){ if(!first) vib([200,100,200,100,400]); openPick(ME); }
+  if(!r.st.bonus&&!(r.vote&&r.vote.status==='winner'&&r.vote.winner===ME)&&$('#pickOv')&&!$('#pickOv [data-close]')) $('#pickOv').remove();
   phRender();
 }
 function celePhone(p){ vib([500,150,500,150,900]); const ov=$('#phCele'); ov.innerHTML=`<div class="wrap" style="text-align:center;padding-top:15vh"><div style="font-size:7rem" class="pop">${p.ico}</div><div class="bg" style="font-size:1.6rem;color:var(--pk)">${p.nome}</div><h2 style="font-size:2.6rem;margin:10px 0;color:var(--yl)">VOCÊ GANHOU! 🖤</h2><button class="btn-pk big" onclick="this.closest('.pov').classList.remove('on')">AEEEE 🎉</button></div>`; ov.classList.add('on'); Confetti.burst(160); }
@@ -1583,7 +1826,7 @@ function celePhone(p){ vib([500,150,500,150,900]); const ov=$('#phCele'); ov.inn
 function phVote(first){
   const r=R, v=r.vote; if(!ME||!r.players[ME]) return;
   const key=v?`${v.id}:${v.status}`:'', changed=key!==PH.seen.vote; PH.seen.vote=key;
-  if(!v||v.status==='done'){ $('#pickOv')?.remove();
+  if(!v||v.status==='done'){ if(!(r.st.bonus&&r.st.bonus.pid===ME)) $('#pickOv')?.remove();
     if(changed&&v&&v.picked&&!first&&v.winner!==ME){ const [ci,n]=v.picked.split(':').map(Number); toast(`😈 ${esc(pname(r,v.winner))} marcou ${fmt(n)} antecipado`,4500,'pu'); } return; }
   if(v.status==='open'&&changed&&!first){ vib([80,50,80]); toast(`🔥 <b>RODADA ESPECIAL</b><br>${esc(v.q)}<br>👉 Aponta pra pessoa!`,6500,'big'); }
   if(v.status==='winner'){
@@ -1647,7 +1890,8 @@ function updateGame(a){
   const faltam=CONFIG.NUMEROS_POR_RODADA-(r.drawn.length%CONFIG.NUMEROS_POR_RODADA);
   setHTML($('#pgCount'),`${r.drawn.length}/75 sorteados · ${roundPending(r)?'🔥 rodada especial!':`rodada especial em ${faltam}`}`);
   const v=r.vote;
-  setHTML($('#pgQ'),v&&v.status==='open'?`<div class="box" style="margin:10px 10px 0;border-color:var(--pk);background:#2a0f1f"><div class="bg" style="font-size:.75rem;color:var(--pk);letter-spacing:2px">🔥 RODADA ESPECIAL</div><div class="mk" style="font-size:1.3rem;margin-top:4px">${esc(v.q)}</div><div class="mut" style="font-size:.85rem;margin-top:4px">👉 Aponta pra pessoa na sala!</div></div>`:'');
+  $$('.reacts-bar').forEach(x=>x.classList.toggle('hidden',!dyn('reacoes')));
+  setHTML($('#pgQ'),r.st.silence?`<div class="box" style="margin:10px 10px 0;border-color:var(--yl);background:#2a2410"><div class="bg" style="font-size:1rem;color:var(--yl)">🤫 SILÊNCIO!</div><div class="mut" style="font-size:.9rem">Proibido falar até o próximo número. Quem falar paga prenda 😈</div></div>`:v&&v.status==='open'?`<div class="box" style="margin:10px 10px 0;border-color:var(--pk);background:#2a0f1f"><div class="bg" style="font-size:.75rem;color:var(--pk);letter-spacing:2px">🔥 RODADA ESPECIAL</div><div class="mk" style="font-size:1.3rem;margin-top:4px">${esc(v.q)}</div><div class="mut" style="font-size:.85rem;margin-top:4px">👉 Aponta pra pessoa na sala!</div></div>`:'');
   setHTML($('#pgChips'),PRIZES.map(p=>{ const pz=r.prizes[p.k]; if(pz?.status==='confirmed') return `<div class="chip ${pz.winner===ME?'ok':''}">${p.ico}<b>${pz.winner===ME?'É TEU!':'👑'}</b>${pz.winner===ME?'':esc(pname(r,pz.winner))}</div>`;
     const m=a[p.k]; return `<div class="chip ${m===1?'h':m===0?'ok':''}">${p.ico} ${p.nome.toLowerCase()}<b>${m==null?'—':m===0?'COMPLETO!':'falta '+m}</b></div>`; }).join(''));
   const winCards=new Set(); for(const p of PRIZES){ const pz=r.prizes[p.k]; if(pz?.status==='pending') pz.cands.split(',').forEach(c=>{const [pid,ci]=c.split(':'); if(pid===ME&&ci!=='d') winCards.add(+ci)}); }
