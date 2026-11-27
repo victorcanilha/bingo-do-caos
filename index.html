@@ -260,6 +260,123 @@ input[type=checkbox]{width:auto;accent-color:var(--pk);transform:scale(1.3)}
 .bubble.left::after{left:auto;right:18%}
 .bubble.big{font-size:3.6vh;left:98%;bottom:auto;top:8%;animation-delay:2.2s}
 .bubble.big::after{left:-1.6vh;top:55%;border:1.2vh solid transparent;border-right-color:#fff;border-left:0}
+/* ---- sorteio: 5 estilos ---- */
+.dstage{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.dz1 .cage{position:absolute;left:50%;top:47%;translate:-50% -50%;width:82vh;height:82vh}
+.dz1 .wheel{transform-origin:50% 50%;transform-box:fill-box;animation:spin .5s linear 0s 5}
+.dz1 .inside{transform-origin:50% 50%;transform-box:fill-box;animation:spin .9s linear 0s 3 reverse}
+.dz1 .roll{position:absolute;left:50%;top:70%;opacity:0;animation:dzRamp 1.1s cubic-bezier(.5,0,.6,1) 2.3s forwards}
+@keyframes dzRamp{0%{opacity:1;transform:translate(-50%,0) rotate(0)}100%{opacity:1;transform:translate(24vw,26vh) rotate(720deg)}}
+.dz2 .machine{position:relative;width:78vh;padding:3vh 3vh 4vh;border-radius:4vh;background:linear-gradient(#2a0f3a,#14081e);border:1vh solid #ff2e93;box-shadow:0 0 50px #ff2e9377}
+.dz2 .lights{position:absolute;inset:-2.4vh;pointer-events:none}
+.dz2 .lights i{position:absolute;width:2vh;height:2vh;border-radius:50%;background:#ffd23f;box-shadow:0 0 12px #ffd23f;animation:dzBlink .3s steps(2) infinite}
+.dz2 .lights i:nth-child(odd){animation-delay:.15s;background:#22d3ee;box-shadow:0 0 12px #22d3ee}
+@keyframes dzBlink{50%{opacity:.2}}
+.dz2 h2{font-family:'Permanent Marker';font-weight:400;font-size:5vh;text-align:center;margin-bottom:2.4vh}
+.dz2 h2 span{color:#ff2e93}
+.dz2 .reels{display:flex;gap:2vh;justify-content:center}
+.dz2 .win{width:21vh;height:24vh;overflow:hidden;border-radius:2vh;background:#f6f6f6;border:.8vh solid #0a0a0f;box-shadow:inset 0 3vh 3vh -2vh #0008,inset 0 -3vh 3vh -2vh #0008;animation:dzFlash .25s steps(2) 2.7s 2}
+.dz2 .strip{display:flex;flex-direction:column}
+.dz2 .strip div{height:24vh;display:flex;align-items:center;justify-content:center;font-family:'Bungee';font-size:15vh;color:#111;flex-shrink:0}
+.dz2 .r1 .strip{animation:dzReel 1.3s cubic-bezier(.2,.7,.25,1.08) .2s both}
+.dz2 .r2 .strip{animation:dzReel 1.9s cubic-bezier(.2,.7,.25,1.08) .2s both}
+.dz2 .r3 .strip{animation:dzReel 2.5s cubic-bezier(.2,.7,.25,1.08) .2s both}
+@keyframes dzReel{from{transform:translateY(0)}to{transform:translateY(calc(-24vh * 15))}}
+@keyframes dzFlash{50%{background:#ffd23f}}
+.dz2 .lever{position:absolute;right:-7vh;top:12vh;width:2vh;height:20vh;background:#bbb;border-radius:1vh;transform-origin:50% 100%;animation:dzPull .4s ease both}
+.dz2 .lever::before{content:'';position:absolute;left:50%;top:-3vh;width:6vh;height:6vh;margin-left:-3vh;border-radius:50%;background:#ff3b5c;box-shadow:inset -6px -6px 10px #0006}
+@keyframes dzPull{50%{transform:rotate(35deg) scaleY(.8)}}
+.dz3{background:#1a0826}
+.dz3 .rays{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax;background:repeating-conic-gradient(#ff2e93 0 9deg,#6d1bb8 9deg 18deg);opacity:.55;animation:spin 40s linear infinite}
+.dz3::after{content:'';position:absolute;inset:0;background:radial-gradient(#0005 1.5px,transparent 1.8px) 0 0/10px 10px;pointer-events:none}
+.dz3 .pieces{position:relative;display:flex;gap:2.5vw;align-items:center;z-index:2}
+.dz3 .pc{position:relative;padding:2vh 2.6vw;filter:drop-shadow(1vh 1.2vh 0 #000a);opacity:0}
+.dz3 .pc span{display:block;line-height:1}
+.dz3 .p0{background:#ffd23f;color:#111;font-family:'Bungee';font-size:22vh;clip-path:polygon(3% 6%,96% 0,100% 88%,62% 95%,6% 100%,0 40%);--r:-9deg;--fx:-60vw;--fy:-30vh;animation:dzFly .6s steps(6) .3s forwards}
+.dz3 .p1{background:#f6f6f6;color:#e11d48;font-family:Georgia,serif;font-weight:700;font-size:26vh;clip-path:polygon(0 4%,92% 0,100% 30%,97% 100%,8% 94%,3% 60%);--r:6deg;--fx:10vw;--fy:-80vh;animation:dzFly .6s steps(6) .9s forwards}
+.dz3 .p2{background:#22d3ee;color:#0a0a0f;font-family:'Permanent Marker';font-size:24vh;clip-path:polygon(6% 0,100% 8%,94% 70%,100% 100%,4% 96%,0 20%);--r:-4deg;--fx:70vw;--fy:30vh;animation:dzFly .6s steps(6) 1.5s forwards}
+.dz3 .tape{position:absolute;top:-2.4vh;left:30%;width:12vh;height:4.2vh;background:repeating-conic-gradient(#0a0a0fcc 0 25%,#f6f6f6cc 0 50%) 0 0/12px 12px;transform:rotate(-8deg)}
+@keyframes dzFly{0%{opacity:1;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r) * -4)) scale(1.6)}100%{opacity:1;transform:rotate(var(--r))}}
+.dz3 .stampS{position:absolute;right:-6vw;top:-6vh;font-family:'Bungee';font-size:6vh;color:#111;background:#a3ff3b;border:.6vh solid #111;padding:.6vh 1.6vw;box-shadow:1vh 1vh 0 #111;opacity:0;animation:dzStamp .45s cubic-bezier(.2,1.6,.4,1) 2.1s forwards;z-index:3}
+@keyframes dzStamp{from{opacity:0;transform:scale(3) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(12deg)}}
+.dz3 .sub{position:absolute;bottom:12vh;left:50%;translate:-50% 0;display:flex;gap:.6vw;z-index:2}
+.dz3 .sub b{font-size:3.6vh;padding:.6vh .9vw;opacity:0;animation:dzPop2 .3s steps(3) forwards}
+@keyframes dzPop2{from{opacity:0;transform:scale(2) rotate(20deg)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.dz4 .dome{position:absolute;left:50%;top:52%;translate:-50% -50%;width:56vh;height:56vh;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff35,#ffffff08 40%,#0000 70%),radial-gradient(circle,#1d1030,#0a0a0f);border:.8vh solid #ffffff55;box-shadow:0 0 60px #a855f766,inset 0 0 60px #ff2e9333;overflow:hidden}
+.dz4 .base{position:absolute;left:50%;top:80%;translate:-50% 0;width:40vh;height:12vh;background:repeating-conic-gradient(#0a0a0f 0 25%,#f6f6f6 0 50%) 0 0/2.4vh 2.4vh;border-radius:2vh;border:.6vh solid #ff2e93}
+.dz4 .tube{position:absolute;left:calc(50% + 20vh);top:5vh;width:9vh;height:30vh;border:.6vh solid #ffffffaa;border-bottom:0;border-radius:4.5vh 4.5vh 0 0;background:#ffffff18;box-shadow:0 0 20px #22d3ee55}
+.dz4 .mb{position:absolute;left:50%;top:50%;width:7vh;height:7vh;margin:-3.5vh;border-radius:50%;background:radial-gradient(circle,#fff 0 40%,#0000 41%),var(--c);box-shadow:inset -3px -3px 6px #0006;animation:dzAir var(--d) ease-in-out infinite alternate}
+@keyframes dzAir{0%{transform:translate(var(--x1),var(--y1))}33%{transform:translate(var(--x2),var(--y2))}66%{transform:translate(var(--x3),var(--y3))}100%{transform:translate(var(--x4),var(--y4))}}
+.dz4 .chosen{position:absolute;left:calc(50% + 24.5vh);top:52%;margin:-4vh;animation:dzShoot 1.2s cubic-bezier(.4,0,.2,1) 1.9s both}
+@keyframes dzShoot{0%{transform:translate(-14vh,8vh) scale(.8);opacity:0}15%{opacity:1;transform:translate(-4vh,0) scale(.9)}55%{transform:translate(0,-32vh) scale(1)}100%{transform:translate(0,-44vh) scale(1);opacity:1}}
+.drawn-big{display:flex;flex-direction:column;align-items:center}
+.drawn-big.hasph .ball{--s:38vh}
+.nphrase{font-family:'Permanent Marker';font-size:7.5vh;line-height:1.08;max-width:86vw;margin-top:2.5vh;color:#fff;-webkit-text-stroke:.2vh #1a1030;text-shadow:.6vh .6vh 0 #ff2e93,1.2vh 1.2vh 0 #1a1030;animation:dzSlam .55s cubic-bezier(.2,1.6,.4,1) .35s both,dzWob 1.1s ease-in-out .9s infinite alternate,dzHue 2.2s linear .9s infinite}
+@keyframes dzSlam{from{opacity:0;transform:scale(3.2) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-3deg)}}
+@keyframes dzWob{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(3deg) scale(1.06)}}
+@keyframes dzHue{0%,100%{color:#fff}25%{color:#ffd23f}50%{color:#22d3ee}75%{color:#a3ff3b}}
+/* ---- bingo falso irritado / pegadinhas ---- */
+.fface{font-size:20vh;line-height:1;animation:shake .6s ease 2}
+.ftitle{font-family:'Bungee';font-size:8vh;color:var(--rd);text-shadow:.6vh .6vh 0 #1a1030;margin:1vh 0}
+.fmsg{font-family:'Permanent Marker';font-size:5.5vh;max-width:80vw;line-height:1.15}
+.fcount{margin-top:2.5vh;font-family:'Bungee';font-size:2.4vh;color:var(--mut);letter-spacing:2px}
+#ovPrank{position:fixed;inset:0;z-index:92;display:none;background:#000;color:#fff;overflow:hidden}
+#ovPrank.on{display:block}
+#ovPrank .pk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.crt{position:absolute;inset:0;background:#fff;animation:crtOff .75s ease-in forwards}
+.crt.on{animation:crtOn .5s ease-out forwards}
+@keyframes crtOff{0%{transform:scale(1,1);filter:brightness(3)}45%{transform:scale(1,.006)}75%{transform:scale(.35,.006)}100%{transform:scale(0,0)}}
+@keyframes crtOn{0%{transform:scale(0,.006)}45%{transform:scale(1,.006)}100%{transform:scale(1,1);opacity:0}}
+.pk.stop{background:repeating-linear-gradient(45deg,#1a0006 0 4vh,#3a000f 4vh 8vh)}
+.pk.stop h1{font-family:'Bungee';font-size:11vh;color:#ff3b5c;text-shadow:0 0 30px #ff3b5c}
+.pk.stop p{font-size:4vh;margin-top:2vh}
+.pk.stop .cdn{font-family:'Bungee';font-size:8vh;margin-top:4vh;color:#ffd23f}
+.pk.bsod{background:#0a5fc2;}
+#ovPrank .pk.bsod{align-items:flex-start;padding:0 12vw;text-align:left;font-family:'Segoe UI',Rubik,sans-serif}
+.pk.bsod .sad{font-size:22vh;line-height:1}
+.pk.bsod p{font-size:4vh;margin-top:3vh;max-width:70vw}
+#ovPrank .pk.bars{flex-direction:row;align-items:stretch}
+.pk.bars i{flex:1;height:100%}
+.pk.bars .ns{position:absolute;left:30%;top:40%;background:#000;color:#fff;font-family:'Bungee';font-size:6vh;padding:2vh 3vw;animation:nsBounce 3s linear infinite alternate}
+@keyframes nsBounce{0%{transform:translate(-20vw,-25vh)}25%{transform:translate(25vw,-10vh)}50%{transform:translate(5vw,25vh)}75%{transform:translate(-25vw,10vh)}100%{transform:translate(20vw,-20vh)}}
+.pk.upd{background:#06193a}
+.pk.upd .spin{width:10vh;height:10vh;border-radius:50%;border:1vh solid #ffffff33;border-top-color:#fff;animation:spin 1s linear infinite;margin-bottom:4vh}
+.pk.upd h2{font-size:5vh;font-weight:400}
+.pk.upd p{font-size:3vh;margin-top:2vh;opacity:.8}
+.pk.lol h1{font-family:'Permanent Marker';font-size:12vh;color:var(--yl);animation:pop .6s both}
+.pk.lol p{font-size:4.5vh;margin-top:2vh}
+/* ---- parabéns / tela final ---- */
+.pscene.col{flex-direction:column;gap:2vh;justify-content:flex-start;padding-top:4vh}
+.bd-title{position:relative;z-index:3;font-family:'Bungee';font-size:13vh;display:flex;gap:.4vw;text-shadow:.8vh .8vh 0 #1a1030}
+.bd-title span{display:inline-block;animation:bdJump .9s ease-in-out calc(var(--i) * .08s) infinite alternate}
+@keyframes bdJump{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-3vh) rotate(6deg)}}
+.bd-name{position:relative;z-index:3;font-family:'Permanent Marker';font-size:7vh;color:#fff;text-shadow:.5vh .5vh 0 #ff2e93,1vh 1vh 0 #111}
+.bd-photo{position:relative;z-index:3}
+.bd-photo .polaroid img{max-height:50vh;max-width:60vw}
+.bd-cake{position:absolute;right:5vw;bottom:5vh;font-size:16vh;z-index:3;animation:floaty 2s ease-in-out infinite alternate}
+.fin-h{position:relative;z-index:3;font-family:'Bungee';font-size:7vh;color:#fff;text-shadow:.6vh .6vh 0 #1a1030}
+.fin-cards{position:relative;z-index:3;display:flex;gap:3vw;margin-top:4vh}
+.fcard{width:24vw;background:#fff;color:#111;border-radius:1vh;padding:2vh 1vw 3vh;box-shadow:1.2vh 1.4vh 0 #000a;display:flex;flex-direction:column;align-items:center;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.fcard:nth-child(2){transform:rotate(2deg)}.fcard:nth-child(1){transform:rotate(-3deg)}
+.fcard .ic{font-size:9vh;line-height:1}
+.fcard img{width:18vw;height:30vh;object-fit:cover;border-radius:.6vh;margin:1.4vh 0;background:#eee}
+.fcard img.hd{object-fit:contain;background:#ffd23f}
+.fcard .em{font-size:16vh;height:30vh;display:flex;align-items:center}
+.fcard .nm{font-family:'Permanent Marker';font-size:5vh}
+.fcard .pz{font-family:'Bungee';font-size:2vh;color:#ff2e93}
+.fin-big{position:relative;z-index:3;font-family:'Permanent Marker';font-size:14vh;color:var(--yl);text-shadow:1vh 1vh 0 #1a1030;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.fin-stats{position:relative;z-index:3;display:flex;gap:4vw;margin-top:6vh}
+.fin-stats div{background:#1a1030dd;border:.5vh solid #fff;border-radius:2vh;padding:3vh 3vw;text-align:center;animation:pop .7s both}
+.fin-stats b{display:block;font-family:'Bungee';font-size:11vh;color:var(--yl);line-height:1}
+.fin-stats span{font-size:2.6vh}
+/* ---- reações ---- */
+#reacts{position:fixed;inset:0;pointer-events:none;z-index:58;overflow:hidden}
+.rfl{position:absolute;bottom:-12vh;display:flex;flex-direction:column;align-items:center;animation:rise 3.8s ease-out forwards}
+.rfl b{font-size:8vh;line-height:1;filter:drop-shadow(.4vh 0 0 #fff) drop-shadow(-.4vh 0 0 #fff) drop-shadow(0 .4vh 0 #fff)}
+.rfl i{font-style:normal;font-family:'Bungee';font-size:1.7vh;background:#1a1030cc;color:#fff;padding:.2vh .8vw;border-radius:1vh;margin-top:.4vh}
+@keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:1;transform:translate(0,-14vh) scale(1.15)}100%{transform:translate(var(--sx),-100vh) scale(1);opacity:0}}
+.reacts-bar{display:flex;gap:6px;padding:12px 10px 0}
+.reacts-bar button{flex:1;font-size:1.5rem;padding:8px 0;border-radius:12px}
 .hdrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #22222e}
 .hdrow img{height:44px;width:44px;object-fit:contain;background:repeating-conic-gradient(#2a2a3a 0 25%,#1a1a26 0 50%) 0 0/10px 10px;border-radius:8px}
 .hdrow span{flex:1}
@@ -371,6 +488,14 @@ const CONFIG = {
   FIREBASE_DB_URL: (/^https:\/\//.test(window.BINGO_FIREBASE_URL||"") ? window.BINGO_FIREBASE_URL : "https://bingo-do-caos-default-rtdb.firebaseio.com").replace(/\/+$/,""),
   PIN_PADRAO: "1234",            // PIN para liberar o modo anfitrião no celular
   NUMEROS_POR_RODADA: 5,         // a cada N números sorteados: "Quem é mais provável?"
+  // Apelidos dos números (aparecem escrachados na TV). Dá pra editar pelo ⚙️ da TV também.
+  APELIDOS: {1:"INICIOU O BINGO! 🚦",3:"Três é demais 👀",5:"Só mais 5 minutinhos 😴",7:"Conta de mentiroso 🤥",8:"8 ou 80, sem meio-termo",
+    10:"A camisa do PELÉ 👑⚽",11:"Um atrás do outro 🧍🧍",12:"Uma dúzia 🥚",13:"Deu azar? 🐈‍⬛",15:"Debutante 👗✨",18:"Maioridade! Agora pode tudo 😏",
+    21:"Blackjack 🃏",22:"Dois patinhos na lagoa 🦆🦆",23:"Jordan 🏀",25:"Natal 🎄",26:"A idade da MELHOR BANDA DE TODAS: FRESNO 🖤🎸",
+    27:"A idade da mais linda de Salvador (até domingo!) 🎂",28:"A idade NOVA da mais linda de Salvador 🎂💅",30:"Trintou! 🎉",31:"Réveillon 🎆",
+    32:"Dentes na boca (ou deveria) 🦷",33:"A idade de Cristo ✝️",40:"Entrou nos ENTA 👴",42:"A resposta pra vida, o universo e tudo mais 🌌",
+    45:"Fim do primeiro tempo ⚽",50:"Cinquentou! 👵",51:"Uma boa ideia 🥃",53:"DDD de Pelotas 🍬",55:"DDI do Brasil 🇧🇷",60:"Sessentou! 🧓",
+    64:"Nintendo 64 🎮",66:"Rota 66 🛣️",67:"SIX SEVEN 🤷🤷",69:"Sem comentários 😏",71:"DDD de Salvador ☎️",75:"FINALIZOU O BINGO! 🏁"},
   LEGENDAS_FOTO: ["A aniversariante mais linda 🖤","Parabéns! 🎂","Olha ela aí 😍","Musa do caos ⭐","Feliz aniversário! 🎉","Ícone. Lenda. Aniversariante. 💅"],
 };
 const FB_APP = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
@@ -531,6 +656,9 @@ const Act={
     const id=rid(); const used=[...R.used]; if(!used.includes(q)) used.push(q);
     upd({'state/vote':{id,q,kw:kw||null,status:'open',round:(R.st.roundsDone||0)+1,t:Date.now()},'state/usedQ':used.join('\n')}); },
   setWinner(pid,q,spin,kw){ const v=R.vote; const o={status:'winner',winner:pid,spin:spin&&spin.length>1?spin.join(','):null,picked:null,t:Date.now()}; if(kw) o.kw=kw;
+    const prevW=(v&&v.status==='winner')?v.winner:null, cnt={};
+    if(prevW!==pid){ cnt[`players/${pid}/apont`]=(R.players[pid]?.apont||0)+1; if(prevW&&R.players[prevW]) cnt[`players/${prevW}/apont`]=Math.max(0,(R.players[prevW].apont||1)-1); }
+    if(Object.keys(cnt).length) upd(cnt);
     if(v&&v.status!=='done'){ const u={}; for(const [k,x] of Object.entries(o)) u['state/vote/'+k]=x; upd(u); }
     else upd({'state/vote':{id:rid(),q:q||'Rodada especial',round:(R.st.roundsDone||0)+1,...o}}); },
   raffle(list,q,kw){ Act.setWinner(pick(list),q,list,kw); },
@@ -556,9 +684,10 @@ const Act={
       if(left.length) o[`prizes/${p.k}/cands`]=left.join(','); else o[`prizes/${p.k}`]=pz.ign?{ign:pz.ign}:null; }
     const v=R.vote; if(v&&v.status==='winner'&&v.winner===pid){ o['state/vote/status']='open'; o['state/vote/winner']=null; o['state/vote/spin']=null; o['state/vote/t']=Date.now(); }
     upd(o); },
+  addPlayer(name){ const pid=rid(); upd({[`players/${pid}/name`]:name,[`players/${pid}/t`]:Date.now(),[`players/${pid}/semCel`]:true}); return pid; },
   resetAll(){ upd({'state':{audio:R.st.audio||null,showQR:true},'prizes':null,'votes':null,'claims':null,'players':null,'gone':null}); },
   reset(){ const o={'state':{audio:R.st.audio||null,showQR:true},'prizes':null,'votes':null,'claims':null};
-    for(const pid of Object.keys(R.players)){o[`players/${pid}/e0`]=null;o[`players/${pid}/e1`]=null}
+    for(const pid of Object.keys(R.players)){o[`players/${pid}/e0`]=null;o[`players/${pid}/e1`]=null;o[`players/${pid}/apont`]=null;o[`players/${pid}/falsos`]=null}
     upd(o); },
   bankSet(lines){ upd({'bank':lines.length?lines.join('\n'):null}); },
 };
@@ -607,8 +736,13 @@ function buildHostPanel(root){
       <input data-id="msg" placeholder="Mensagem para a TV">
       <button data-act="msg">💬 Mostrar mensagem</button>
       <button data-act="confetti">🎊 Chuva de confete</button>
+      <div class="mut" style="font-size:.85rem;margin-top:6px">🎂 Hora do bolo / fim da festa:</div>
+      <div class="row"><button data-act="bday" class="btn-pk">🎂 MOMENTO PARABÉNS</button><button data-act="specialEnd" class="btn-gh" style="flex:0 0 auto">⏹️</button></div>
+      <div class="row"><button data-act="final" class="btn-pu">🏁 Tela final da noite</button><button data-act="specialEnd" class="btn-gh" style="flex:0 0 auto">⏹️</button></div>
     </div></details>
     <details><summary>👥 Jogadores, QR e reset</summary><div class="in">
+      <div class="mut" style="font-size:.85rem">Alguém sem celular? Adicione aqui e cadastre as cartelas por ele(a) com 📷.</div>
+      <div class="row"><input data-id="newP" maxlength="18" placeholder="Nome de quem está sem celular"><button data-act="addP" class="btn-pk" style="flex:0 0 auto">➕ Adicionar</button></div>
       <div class="mut" style="font-size:.85rem">Alguém foi embora? Toque em <b>Remover</b> ao lado do nome.</div>
       <div data-dyn="players"></div>
       <div class="row"><button data-act="start" class="btn-pk">▶️ Começar (fecha o QR)</button><button data-act="qr">🔳 Mostrar/ocultar QR</button></div>
@@ -659,8 +793,15 @@ function buildHostPanel(root){
       case 'playFx': Act.fx('win',{track:v}); break;
       case 'stopWin': Act.fx('stopwin'); break;
       case 'confetti': Act.fx('confetti'); break;
+      case 'bday': Act.fx('bday'); toast('🎂 Parabéns na TV!'); break;
+      case 'final': if(await confirmar('<h3>Mostrar a tela final da noite?</h3><p class="mut">Vencedores, mais caótico, mentiroso(a) do bingo e um parabéns no fim.</p>','🏁 Mostrar')) Act.fx('final'); break;
+      case 'specialEnd': Act.fx('specialEnd'); break;
       case 'start': Act.startGame(); break;
       case 'qr': Act.toggleQR(); break;
+      case 'addP': { const n=I('newP').value.trim(); if(!n) return toast('Digite o nome 😉'); if(Object.values(R.players).some(p=>nrm(p.name)===nrm(n))&&!await confirmar(`<h3>Já tem alguém chamado ${esc(n)}. Adicionar mesmo assim?</h3>`,'Adicionar')) return;
+        const pid=Act.addPlayer(n); I('newP').value=''; toast(`➕ ${esc(n)} entrou na sala`);
+        if(MODE!=='tv'&&await confirmar(`<h3>Cadastrar agora a cartela 1 de ${esc(n)}?</h3>`,'📷 Cadastrar')) setTimeout(()=>viewScan(0,pid),150); break; }
+      case 'cardFor': { const [pid,ci]=v.split(':'); if(MODE==='tv') return toast('Cadastre pelo seu celular de anfitrião 📱 (aba 🎛️ Controle)',4500); viewScan(+ci,pid); break; }
       case 'rmP': if(await confirmar(`<h3>Remover ${esc(pname(R,v))} do jogo?</h3><p class="mut">Some do ranking e das disputas. Prêmio que a pessoa já ganhou continua no histórico.</p>`,'Remover','btn-rd')){ Act.removePlayer(v); toast('👋 Removido'); } break;
       case 'resetAll': if(await confirmar('<h3>Zerar TUDO?</h3><p class="mut">Remove todos os jogadores e cartelas, números, rodadas e prêmios. As perguntas salvas, fotos e músicas ficam.</p>','💣 Zerar tudo','btn-rd')&&await confirmar('<h3>Certeza mesmo? 😬</h3><p class="mut">Todo mundo vai ter que entrar e cadastrar as cartelas de novo.</p>','Sim, zerar tudo','btn-rd')) Act.resetAll(); break;
       case 'reset': if(await confirmar('<h3>Zerar o jogo?</h3><p class="mut">Apaga números sorteados, rodadas e prêmios. Jogadores e cartelas ficam.</p>','🧨 Zerar','btn-rd')) Act.reset(); break;
@@ -692,7 +833,8 @@ function buildHostPanel(root){
       const ld=Object.entries(an).filter(([,a])=>a[p.k]!=null).sort((a,b)=>a[1][p.k]-b[1][p.k])[0];
       return `<div class="pzh"><b>${p.ico} ${p.nome}</b><div class="mut" style="font-size:.85rem">${ld?`Mais perto: ${esc(pname(r,ld[0]))} (falta ${ld[1][p.k]})`:'—'}</div></div>`;
     }).join(''));
-    setHTML(D('players'),Object.entries(r.players).map(([pid,p])=>{const a=an[pid];return `<div class="plr"><span><b>${esc(p.name)}</b> <span class="mut" style="font-size:.8rem">${a.n}/2 cartelas · ${a.pct}%</span></span><button class="sm btn-rd" data-act="rmP" data-v="${pid}">Remover</button></div>`}).join('')||'<div class="mut">Ninguém entrou ainda.</div>');
+    setHTML(D('players'),Object.entries(r.players).map(([pid,p])=>{const a=an[pid];return `<div class="plr" style="flex-wrap:wrap"><span><b>${esc(p.name)}</b>${p.semCel?' 📵':''} <span class="mut" style="font-size:.8rem">${a.n}/2 cartelas · ${a.pct}%${p.apont?` · 🔥${p.apont}`:''}${p.falsos?` · 🤡${p.falsos}`:''}</span></span>
+      <button class="sm ${a.cards[0]?'btn-gh':'btn-pu'}" data-act="cardFor" data-v="${pid}:0">📷 C1${a.cards[0]?' ✔':''}</button><button class="sm ${a.cards[1]?'btn-gh':'btn-pu'}" data-act="cardFor" data-v="${pid}:1">📷 C2${a.cards[1]?' ✔':''}</button><button class="sm btn-rd" data-act="rmP" data-v="${pid}">Remover</button></div>`}).join('')||'<div class="mut">Ninguém entrou ainda.</div>');
     // músicas
     const au=r.st.audio||{}, tr=Object.entries(r.meta.tracks||{}).map(([id,t])=>({id,...t})), byK=k=>tr.filter(t=>t.k===k).sort((a,b)=>a.n.localeCompare(b.n));
     setHTML(D('now'),`🎵 Tocando: <b>${esc(au.now||'—')}</b>${au.playing===false?' (pausado)':''}${au.loop?' · 🔁 repetindo':''}`);
@@ -751,17 +893,18 @@ const IDB={db:null,
   async clearPerson(name){ const all=await this.all(); return this.tx('readwrite',s=>{all.filter(f=>f.kind==='pp'&&nrm(f.person)===nrm(name)).forEach(f=>s.delete(f.id))}); },
 };
 const nrm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
-const Media={photos:[],shown:[],people:{},heads:{},counts:{},
+const Media={photos:[],bday:[],shown:[],people:{},heads:{},counts:{},
   async load(){ const all=await IDB.all().catch(()=>[]);
-    this.photos.forEach(u=>URL.revokeObjectURL(u)); Object.values(this.people).forEach(p=>p.urls.forEach(u=>URL.revokeObjectURL(u)));
+    (this.bday||[]).forEach(u=>URL.revokeObjectURL(u)); this.photos.forEach(u=>URL.revokeObjectURL(u)); Object.values(this.people).forEach(p=>p.urls.forEach(u=>URL.revokeObjectURL(u)));
     this.photos=all.filter(f=>f.kind==='photo').map(f=>URL.createObjectURL(f.blob)); this.shown=[];
     Object.values(this.heads).forEach(h=>URL.revokeObjectURL(h.url)); this.heads={};
     for(const f of all.filter(f=>f.kind==='head')) this.heads[nrm(f.person)]={name:f.person,url:URL.createObjectURL(f.blob)};
     this.people={}; for(const f of all.filter(f=>f.kind==='pp')){ const k=nrm(f.person); (this.people[k]||(this.people[k]={name:f.person,urls:[]})).urls.push(URL.createObjectURL(f.blob)); }
     const tr=k=>all.filter(f=>f.kind===k).sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(f=>({id:f.id,name:(f.name||'música').replace(/\.[^.]+$/,'').slice(0,60),blob:f.blob}));
-    Sound.setLists({amb:tr('amb'),win:tr('win'),round:tr('round')});
-    this.counts={photo:this.photos.length,amb:Sound.lists.amb.length,win:Sound.lists.win.length,round:Sound.lists.round.length}; },
-  tracksMeta(){ const o={}; for(const k of ['amb','win','round']) for(const t of Sound.lists[k]) o[t.id]={n:t.name,k}; return Object.keys(o).length?o:null; },
+    this.bday=all.filter(f=>f.kind==='bday').map(f=>URL.createObjectURL(f.blob));
+    Sound.setLists({amb:tr('amb'),win:tr('win'),round:tr('round'),bday:tr('bdaym')});
+    this.counts={photo:this.photos.length,amb:Sound.lists.amb.length,win:Sound.lists.win.length,round:Sound.lists.round.length,bday:this.bday.length,bdaym:Sound.lists.bday.length}; },
+  tracksMeta(){ const o={}; for(const k of ['amb','win','round','bday']) for(const t of Sound.lists[k]) o[t.id]={n:t.name,k}; return Object.keys(o).length?o:null; },
   links(){ try{return JSON.parse(localStorage.getItem('bingo_link')||'{}')}catch(e){return{}} },
   setLink(pid,tag){ const l=this.links(); l[pid]=tag; localStorage.setItem('bingo_link',JSON.stringify(l)); },
   tagFor(pid,r,dict=this.people){ const l=this.links()[pid]; if(l!==undefined) return l&&dict[nrm(l)]?nrm(l):null; const n=nrm(r.players[pid]?.name); if(!n) return null; if(dict[n]) return n;
@@ -793,7 +936,7 @@ async function processHead(file){
   return {blob:await new Promise(r=>o.toBlob(r,'image/png')),hasBg};
 }
 
-const Sound={ctx:null,unlocked:false,amb:new window.Audio(),win:new window.Audio(),lists:{amb:[],win:[],round:[]},urls:{},order:[],idx:0,curId:null,vAmb:.5,vFx:.8,playing:true,loop:false,winOn:false,trackSeen:null,nextSeen:null,wt:null,fading:false,
+const Sound={ctx:null,unlocked:false,amb:new window.Audio(),win:new window.Audio(),lists:{amb:[],win:[],round:[],bday:[]},urls:{},order:[],idx:0,curId:null,vAmb:.5,vFx:.8,playing:true,loop:false,winOn:false,trackSeen:null,nextSeen:null,wt:null,fading:false,
   setLists(l){ Object.values(this.urls).forEach(u=>URL.revokeObjectURL(u)); this.urls={}; for(const k in l) l[k].forEach(t=>this.urls[t.id]=URL.createObjectURL(t.blob)); this.lists=l;
     this.order=shuffle(l.amb.map(t=>t.id)); this.idx=0;
     if(this.curId){ if(this.urls[this.curId]){ const pos=this.order.indexOf(this.curId); this.idx=pos; const t=this.amb.currentTime; this.amb.src=this.urls[this.curId]; this.amb.currentTime=t; if(this.playing&&this.unlocked) this.amb.play().catch(()=>{}); } else { this.amb.pause(); this.amb.removeAttribute('src'); this.curId=null; } }
@@ -808,7 +951,7 @@ const Sound={ctx:null,unlocked:false,amb:new window.Audio(),win:new window.Audio
   playAmb(){ if(!this.order.length||!this.unlocked||!this.playing) return; if(!this.curId) this.setCur(this.order[this.idx%this.order.length]); this.vol(); this.amb.play().catch(()=>{}); },
   playId(id){ if(!this.urls[id]) return; const i=this.order.indexOf(id); if(i>=0) this.idx=i; this.setCur(id); this.playing=true; if(this.unlocked){ this.vol(); this.amb.play().catch(()=>{}); } },
   nextAmb(skip){ if(!this.order.length) return; if(skip||!this.loop) this.idx++; this.setCur(this.order[this.idx%this.order.length]); if(this.playing&&this.unlocked) this.amb.play().catch(()=>{}); },
-  playWin(kind='win',sel=null,cap=40000){ if(!this.unlocked) return; let list=this.lists[kind]||[]; if(!list.length&&kind==='round') list=this.lists.win; if(!list.length){ this.fanfare(); return; }
+  playWin(kind='win',sel=null,cap=40000){ if(!this.unlocked) return; let list=this.lists[kind]||[]; if(!list.length&&kind!=='win') list=this.lists.win; if(!list.length){ this.fanfare(); return; }
     const t=(sel&&list.find(x=>x.id===sel))||pick(list); this.playTrack(t.id,cap); },
   playTrack(id,cap=40000){ if(!this.urls[id]||!this.unlocked) return; clearTimeout(this.wt); this.fading=false; this.win.src=this.urls[id]; this.winOn=true; this.vol(); this.win.currentTime=0; this.win.play().catch(()=>{}); this.wt=setTimeout(()=>this.fadeWin(),cap); },
   async fadeWin(){ if(!this.winOn) return; this.fading=true; const v0=this.win.volume; for(let i=10;i>=0;i--){ this.win.volume=v0*i/10; await sleep(200); } this.stopWin(); },
@@ -860,6 +1003,9 @@ async function startTV(){
   <div class="ov" id="ovDraw"></div>
   <div class="ov" id="ovVote"></div>
   <div class="ov" id="ovBig"></div>
+  <div class="ov" id="ovSpecial" style="z-index:55;padding:0"></div>
+  <div id="ovPrank"></div>
+  <div id="reacts"></div>
   <div class="drawer" id="tvDrawer">
     <div class="dr-h"><b>⚙️ Configurações da TV</b><button class="sm" id="drX">✕</button></div>
     <div class="dr-tabs"><button class="on" data-tab="cfg">Config</button><button data-tab="ctl">🎛️ Controle</button></div>
@@ -878,6 +1024,17 @@ async function startTV(){
         <div class="hint">Recorte só a cabeça (com um pedacinho do pescoço) e exporte em PNG com fundo transparente. O corpo é sorteado na hora 😈</div><div id="hdList"></div></div>
       <div class="fld"><label>🎵 Músicas ambiente (durante o jogo)</label><input type="file" accept="audio/*" multiple id="inAmb"><div class="row"><span class="hint" id="nAmb"></span><button class="sm btn-gh" data-clear="amb">Limpar</button></div></div>
       <div class="fld"><label>🏆 Músicas dos prêmios (quando alguém ganha o bingo)</label><input type="file" accept="audio/*" multiple id="inWin"><div class="row"><span class="hint" id="nWin"></span><button class="sm btn-gh" data-clear="win">Limpar</button></div></div>
+      <div class="fld"><label>🎂 Momento parabéns</label>
+        <input id="cfgNome" maxlength="24" placeholder="Nome da aniversariante (aparece no PARABÉNS)">
+        <div class="hint">Fotos do parabéns (se não colocar nenhuma, usa as fotos da aniversariante):</div>
+        <input type="file" accept="image/*" multiple id="inBday"><div class="row"><span class="hint" id="nBday"></span><button class="sm btn-gh" data-clear="bday">Limpar</button></div>
+        <div class="hint">Música do parabéns (se não colocar, usa as de prêmio):</div>
+        <input type="file" accept="audio/*" multiple id="inBdayM"><div class="row"><span class="hint" id="nBdayM"></span><button class="sm btn-gh" data-clear="bdaym">Limpar</button></div>
+        <button class="sm btn-pu" id="cfgBdayTest">▶ Testar parabéns (clique na TV pra fechar)</button></div>
+      <div class="fld"><label>🗯️ Apelidos dos números (aparecem escrachados quando o número sai)</label>
+        <textarea id="cfgApel" style="min-height:170px;font-size:.82rem"></textarea>
+        <div class="row"><button class="sm" id="cfgApelS">💾 Salvar apelidos</button><button class="sm btn-gh" id="cfgApelR">Restaurar padrão</button></div>
+        <div class="hint">Um por linha, no formato: número = frase</div></div>
       <div class="fld"><label>🔥 Músicas do mais apontado (rodada especial)</label><input type="file" accept="audio/*" multiple id="inRound"><div class="row"><span class="hint" id="nRound"></span><button class="sm btn-gh" data-clear="round">Limpar</button></div>
         <div class="hint">Qual música toca em cada momento você escolhe na aba 🎛️ Controle (ou no celular de anfitrião).</div></div>
       <div class="fld"><label>Volume ambiente</label><input type="range" min="0" max="1" step="0.05" data-tvvol="amb"></div>
@@ -905,9 +1062,16 @@ async function startTV(){
   $('#cfgTest').onclick=()=>{ Sound.unlock(); Sound.fanfare(); };
   const afterLoad=()=>{ refreshCounts(); renderPP(true); if(store) upd({'meta/tracks':Media.tracksMeta()}); };
   const addFiles=async(input,kind)=>{ const fs=[...input.files]; if(!fs.length) return; toast(`Carregando ${fs.length} arquivo(s)…`);
-    for(const f of fs){ const blob=kind==='photo'?await shrinkImage(f):f; await IDB.add({id:kind+'_'+rid(),kind,name:f.name,blob}); }
+    for(const f of fs){ const blob=(kind==='photo'||kind==='bday')?await shrinkImage(f):f; await IDB.add({id:kind+'_'+rid(),kind,name:f.name,blob}); }
     input.value=''; await Media.load(); afterLoad(); toast('✅ Pronto!'); };
   $('#inPhoto').onchange=e=>addFiles(e.target,'photo'); $('#inAmb').onchange=e=>addFiles(e.target,'amb'); $('#inWin').onchange=e=>addFiles(e.target,'win'); $('#inRound').onchange=e=>addFiles(e.target,'round');
+  $('#inBday').onchange=e=>addFiles(e.target,'bday'); $('#inBdayM').onchange=e=>addFiles(e.target,'bdaym');
+  $('#cfgNome').value=localStorage.getItem('bingo_nome_aniv')||''; $('#cfgNome').onchange=e=>localStorage.setItem('bingo_nome_aniv',e.target.value.trim());
+  $('#cfgBdayTest').onclick=()=>{ localStorage.setItem('bingo_nome_aniv',$('#cfgNome').value.trim()); $('#tvDrawer').classList.remove('on'); Sound.unlock(); startBday(); };
+  $('#ovSpecial').addEventListener('click',()=>endSpecial());
+  $('#cfgApel').value=apelText(apelMap());
+  $('#cfgApelS').onclick=()=>{ localStorage.setItem('bingo_apelidos',$('#cfgApel').value); $('#cfgApel').value=apelText(apelMap()); toast('🗯️ Apelidos salvos!'); };
+  $('#cfgApelR').onclick=()=>{ localStorage.removeItem('bingo_apelidos'); $('#cfgApel').value=apelText(apelMap()); toast('Apelidos padrão restaurados'); };
   $('#ppFiles').onchange=async e=>{ const name=$('#ppName').value.trim(), fs=[...e.target.files]; if(!fs.length) return; if(!name){ e.target.value=''; return toast('Digite o nome da pessoa primeiro 😉'); }
     toast(`Carregando ${fs.length} foto(s) de ${esc(name)}…`); for(const f of fs) await IDB.add({id:'pp_'+rid(),kind:'pp',person:name,blob:await shrinkImage(f,1400)});
     e.target.value=''; $('#ppName').value=''; await Media.load(); afterLoad(); toast('✅ Fotos salvas!'); };
@@ -922,7 +1086,7 @@ async function startTV(){
   $('#ppList').addEventListener('change',e=>{ const s=e.target.closest('[data-link]'); if(!s) return; Media.setLink(s.dataset.link,s.value); renderPP(true); });
   $$('[data-clear]').forEach(b=>b.onclick=async()=>{ if(await confirmar('<h3>Remover todos os arquivos deste tipo?</h3>','Remover','btn-rd')){ await IDB.clear(b.dataset.clear); await Media.load(); afterLoad(); } });
   let tvVolT=null; $$('[data-tvvol]').forEach(s=>s.oninput=()=>{ clearTimeout(tvVolT); tvVolT=setTimeout(()=>Act.audio({[s.dataset.tvvol]:+s.value}),120); });
-  function refreshCounts(){ const c=Media.counts||{}; $('#nPhoto').textContent=`${c.photo||0} foto(s)`; $('#nAmb').textContent=`${c.amb||0} música(s)`; $('#nWin').textContent=`${c.win||0} música(s)`; $('#nRound').textContent=`${c.round||0} música(s)`; }
+  function refreshCounts(){ const c=Media.counts||{}; $('#nPhoto').textContent=`${c.photo||0} foto(s)`; $('#nAmb').textContent=`${c.amb||0} música(s)`; $('#nWin').textContent=`${c.win||0} música(s)`; $('#nRound').textContent=`${c.round||0} música(s)`; $('#nBday').textContent=`${c.bday||0} foto(s)`; $('#nBdayM').textContent=`${c.bdaym||0} música(s)`; }
   await Media.load(); refreshCounts();
   $('#btnStart').onclick=()=>{ Sound.unlock(); document.documentElement.requestFullscreen?.().catch(()=>{}); $('#ovStart').classList.remove('on'); };
   document.addEventListener('keydown',e=>{ if(e.target.matches('input,textarea')) return; if(e.key==='s'||e.key==='S') $('#tvDrawer').classList.toggle('on'); if(e.key==='f'||e.key==='F') document.documentElement.requestFullscreen?.().catch(()=>{}); });
@@ -980,7 +1144,7 @@ function tvOnRoom(room){
   const an=analyzeAll(r);
   const nearKeys=new Set(); for(const [pid,a] of Object.entries(an)) for(const p of PRIZES){ if(r.prizes[p.k]?.status==='confirmed') continue; if(a[p.k]===1) nearKeys.add(pid+':'+p.k); }
   const first=!TV.seen;
-  if(first){ TV.seen={draw:st.lastDraw?.t||0,fx:st.fx?.t||0,claims:{...r.claims},prizes:Object.fromEntries(PRIZES.map(p=>[p.k,r.prizes[p.k]?.status||''])),vote:'',near:nearKeys,due:roundsDue(r),players:new Set(Object.keys(r.players))}; }
+  if(first){ TV.seen={draw:st.lastDraw?.t||0,fx:st.fx?.t||0,claims:{...r.claims},prizes:Object.fromEntries(PRIZES.map(p=>[p.k,r.prizes[p.k]?.status||''])),vote:'',near:nearKeys,due:roundsDue(r),players:new Set(Object.keys(r.players)),reacts:Object.fromEntries(Object.entries(room.reacts||{}).map(([k,x])=>[k,x?.t||0]))}; }
   const S=TV.seen;
   // novos jogadores
   for(const pid of Object.keys(r.players)) if(!S.players.has(pid)){ S.players.add(pid); if(!first) toast(`🖤 <b>${esc(r.players[pid].name)}</b> entrou no caos!`,3000,'pu'); }
@@ -997,6 +1161,8 @@ function tvOnRoom(room){
     if(s!==S.prizes[p.k]){ S.prizes[p.k]=s; if(!first){ if(s==='pending') enqueue(()=>prizePending(p,pz)); if(s==='confirmed') enqueue(()=>celebrate(p,pz)); } } }
   // gritos de bingo
   for(const [pid,t] of Object.entries(r.claims)) if(t>(S.claims[pid]||0)){ S.claims[pid]=t; if(!first) enqueue(()=>showClaim(pid)); }
+  // reações dos celulares
+  for(const [pid,x] of Object.entries(room.reacts||{})){ if(!x||x.t<=(S.reacts[pid]||0)) continue; S.reacts[pid]=x.t; if(!first&&Date.now()-x.t<15000) spawnReact(x.e,pname(r,pid)); }
   // efeitos
   if(st.fx&&st.fx.t>S.fx){ S.fx=st.fx.t; if(!first) handleFx(st.fx); }
   // alertas "falta 1"
@@ -1055,6 +1221,9 @@ function renderTV(an){
   for(const [pid,a] of list) for(const p of PRIZES){ if(r.prizes[p.k]?.status==='confirmed') continue; if(a[p.k]===1) items.push(`😱 ${esc(pname(r,pid))} está a 1 número da ${p.ico} ${p.nome}`); }
   for(const p of PRIZES){ const pz=r.prizes[p.k]; if(pz?.status==='confirmed') items.push(`${p.ico} ${p.nome}: 👑 ${esc(pname(r,pz.winner))}`); }
   if(!items.length) items.push('🖤 BINGO DO CAOS — EDIÇÃO DUPLA','🎱 Marquem as DUAS cartelas!','🔥 A cada 5 números: QUEM É MAIS PROVÁVEL?','🥇 Cartela cheia · 🥈 Três linhas (H+V+D) · 🥉 Linha dupla','📣 Completou? Grita BINGO! (e aperta no celular)');
+  const caos=Object.entries(r.players).filter(([,p])=>p.apont).sort((a,b)=>b[1].apont-a[1].apont)[0];
+  if(caos) items.push(`🔥 Mais apontado(a) da noite: ${esc(caos[1].name)} (${caos[1].apont}×)`);
+  if(r.st.falseN) items.push(`🤡 Bingos falsos na festa: ${r.st.falseN}`);
   const tk=items.map(s=>`<span>${s}</span>`).join('');
   setHTML($('#tvTick'),`<div class="tk">${tk}${tk}</div>`);
   // lobby
@@ -1071,14 +1240,56 @@ function renderTV(an){
   }
 }
 
-async function animDraw(n){
-  const ov=$('#ovDraw'), fast=Q.length>0;
+function apelMap(){ const t=MODE==='tv'?localStorage.getItem('bingo_apelidos'):null; if(t==null) return CONFIG.APELIDOS; const m={};
+  t.split('\n').forEach(l=>{ const mm=l.match(/^\s*(\d{1,2})\s*[=:\-–]\s*(.+)$/); if(mm&&+mm[1]>=1&&+mm[1]<=75) m[+mm[1]]=mm[2].trim(); }); return m; }
+const apelText=m=>Object.keys(m).map(Number).sort((a,b)=>a-b).map(k=>`${k} = ${m[k]}`).join('\n');
+const numPhrase=n=>apelMap()[n]||'';
+const noEmoji=t=>String(t).replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}‍️]/gu,'').trim();
+const DRAW_STYLES=['globo','gaiola','slot','colagem','ar'];
+function drawIntro(style,n){
+  const L=LETRAS[colOf(n)], c=COLS[colOf(n)];
+  if(style==='gaiola'){
+    let wires='',rings='',mbs=''; for(let i=0;i<12;i++){ const a=i*Math.PI/6; wires+=`<line x1="100" y1="100" x2="${100+90*Math.cos(a)}" y2="${100+90*Math.sin(a)}" stroke="#d9d9e6" stroke-width="1.6"/>`; }
+    [30,60,90].forEach(r=>rings+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#d9d9e6" stroke-width="${r===90?4:1.6}"/>`);
+    for(let i=0;i<11;i++){ const a=i*2.3, r=20+((i*37)%55); mbs+=`<circle cx="${100+r*Math.cos(a)}" cy="${100+r*Math.sin(a)}" r="9" fill="${COLS[i%5]}" stroke="#fff" stroke-width="2"/><circle cx="${100+r*Math.cos(a)}" cy="${100+r*Math.sin(a)}" r="4" fill="#fff"/>`; }
+    return {ms:3500,html:`<div class="dstage dz1"><svg class="cage" viewBox="0 0 200 200"><path d="M100,100 L40,190 M100,100 L160,190" stroke="#ff2e93" stroke-width="7" stroke-linecap="round"/><rect x="20" y="186" width="160" height="10" rx="5" fill="#f6f6f6"/>
+      <g class="wheel"><g class="inside">${mbs}</g>${rings}${wires}</g><circle cx="100" cy="100" r="7" fill="#ff2e93" stroke="#fff" stroke-width="2"/><path d="M100,100 L132,72" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><circle cx="134" cy="70" r="7" fill="#ffd23f"/><path d="M100,160 L150,186" stroke="#22d3ee" stroke-width="5" opacity=".7"/></svg>
+      <div class="roll">${ballHTML(n,'--s:11vh')}</div></div>`,
+      sfx(){ Sound.roll(); setTimeout(()=>Sound.roll(),1100); setTimeout(()=>Sound.tone(500,.9,'triangle',0,.15,140),2300); }};
+  }
+  if(style==='slot'){
+    const strip=(pool,v)=>{ let s=''; for(let i=0;i<15;i++) s+=`<div>${pool[(i*7+3)%pool.length]}</div>`; return s+`<div>${v}</div>`; };
+    let Lt=''; for(let i=0;i<26;i++){ const t=i<7?[i*14.3,0]:i<13?[100,(i-7)*16.6]:i<20?[100-(i-13)*14.3,100]:[0,100-(i-20)*16.6]; Lt+=`<i style="left:calc(${t[0]}% - 1vh);top:calc(${t[1]}% - 1vh)"></i>`; }
+    return {ms:3100,html:`<div class="dstage dz2"><div class="machine"><div class="lights">${Lt}</div><div class="lever"></div><h2>BINGO DO <span>CAOS</span> 🎰</h2>
+      <div class="reels"><div class="win r1"><div class="strip">${strip(['B','I','N','G','O','😈'],L)}</div></div><div class="win r2"><div class="strip">${strip(['1','2','3','4','5','6','7','🖤'],Math.floor(n/10))}</div></div><div class="win r3"><div class="strip">${strip(['0','1','2','3','4','5','6','7','8','9','💀'],n%10)}</div></div></div></div></div>`,
+      sfx(){ for(let i=0;i<25;i++) Sound.tone(1100+(i%3)*120,.03,'square',.2+i*.1,.06); [1.5,2.1,2.7].forEach(t=>Sound.tone(880,.25,'triangle',t,.2)); }};
+  }
+  if(style==='colagem'){
+    const ch=[L,...String(n)], fonts=['Bungee','Georgia','Permanent Marker','Rubik','Impact'], bgs=[['#f6f6f6','#111'],['#ff2e93','#fff'],['#111','#ffd23f'],['#a855f7','#fff'],['#22d3ee','#111'],['#ffd23f','#111'],['#ff3b5c','#fff']];
+    const sub=('LETRA '+L+' NÚMERO '+n).split('');
+    return {ms:3300,html:`<div class="dstage dz3"><div class="rays"></div><div class="pieces">${ch.map((x,i)=>`<div class="pc p${i}"><span>${x}</span>${i!==1?'<div class="tape"></div>':''}</div>`).join('')}<div class="stampS">SAIU! 😈</div></div>
+      <div class="sub">${sub.map((x,i)=>x===' '?'<b style="width:1.4vw;opacity:1"></b>':`<b style="background:${bgs[i%7][0]};color:${bgs[i%7][1]};font-family:${fonts[i%5]};--r:${((i*37)%13)-6}deg;animation-delay:${(2.4+i*.05).toFixed(2)}s">${x}</b>`).join('')}</div></div>`,
+      sfx(){ [.3,.9,1.5].forEach(t=>{ Sound.tone(140,.14,'square',t+.5,.25); Sound.tone(90,.2,'sine',t+.5,.3); }); Sound.tone(180,.3,'square',2.1,.3); }};
+  }
+  if(style==='ar'){
+    let mbs=''; for(let i=0;i<14;i++){ const Rr=()=>(Math.random()*44-22).toFixed(0)+'vh'; mbs+=`<div class="mb" style="--c:${COLS[i%5]};--d:${(.35+(i%5)*.07).toFixed(2)}s;--x1:${Rr()};--y1:${Rr()};--x2:${Rr()};--y2:${Rr()};--x3:${Rr()};--y3:${Rr()};--x4:${Rr()};--y4:${Rr()}"></div>`; }
+    return {ms:3200,html:`<div class="dstage dz4"><div class="tube"></div><div class="base"></div><div class="dome">${mbs}</div><div class="chosen">${ballHTML(n,'--s:8vh')}</div></div>`,
+      sfx(){ Sound.roll(); setTimeout(()=>Sound.roll(),1000); Sound.tone(260,.9,'sawtooth',1.9,.1,1300); }};
+  }
   const balls=Array.from({length:12},(_,i)=>`<div class="mb" style="--c:${COLS[i%5]};--a:${i*30}deg;--r:${8+Math.random()*12}vh;--d:${.6+Math.random()*.6}s"></div>`).join('');
-  ov.innerHTML=`<div class="globe go">${balls}</div><div class="mk" style="font-size:5vh;margin-top:5vh">Girando o globo…</div>`;
-  ov.classList.add('on'); Sound.roll(); await sleep(fast?700:1700);
-  ov.innerHTML=`<div class="drawn-big"><div class="pop">${ballHTML(n)}</div><div class="lab">${LETRAS[colOf(n)]} · ${n}</div></div>`;
-  Sound.ding(); if(TV.voz) speak(`${LETRAS[colOf(n)]}, ${n}`);
-  await sleep(fast?1400:2800);
+  return {ms:1700,html:`<div class="dstage" style="flex-direction:column"><div class="globe go">${balls}</div><div class="mk" style="font-size:5vh;margin-top:5vh">Girando o globo…</div></div>`,sfx(){ Sound.roll(); }};
+}
+async function animDraw(n){
+  const ov=$('#ovDraw'), fast=Q.length>0, L=LETRAS[colOf(n)];
+  let style='globo';
+  if(!fast){ const pool=DRAW_STYLES.filter(x=>x!==TV.lastStyle); style=pick(pool); TV.lastStyle=style; }
+  const it=drawIntro(style,n);
+  ov.innerHTML=it.html; ov.classList.add('on'); it.sfx();
+  await sleep(fast?700:it.ms);
+  const ph=numPhrase(n);
+  ov.innerHTML=`<div class="drawn-big ${ph?'hasph':''}"><div class="pop">${ballHTML(n)}</div><div class="lab">${L} · ${n}</div>${ph?`<div class="nphrase">${esc(ph)}</div>`:''}</div>`;
+  Sound.ding(); if(TV.voz) speak(`${L}, ${n}${ph?'. '+noEmoji(ph):''}`);
+  await sleep(fast?1600:(ph?4600:2800));
   ov.classList.remove('on'); TV.pendingAnim.delete(n); renderTV(analyzeAll(R)); await sleep(250);
 }
 function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=.95; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
@@ -1089,6 +1300,9 @@ function handleFx(fx){
   else if(fx.type==='win'){ if(fx.track) Sound.playTrack(fx.track); else Sound.playWin('win',R.st.audio?.winSel); }
   else if(fx.type==='stopwin') Sound.stopWin();
   else if(fx.type==='confetti'){ Confetti.burst(220); Sound.fanfare(); }
+  else if(fx.type==='bday') startBday();
+  else if(fx.type==='final') runFinal();
+  else if(fx.type==='specialEnd') endSpecial();
 }
 async function showPhoto(cap,ms=8000){
   const u=Media.nextPhoto(); if(!u){ toast('📸 Nenhuma foto carregada na TV (⚙️ → Fotos)',4000); return; }
@@ -1113,15 +1327,111 @@ async function celebrate(p,pz){
     <div><div class="pz-big pop">${p.ico}</div><div class="pz-title">${p.nome}</div><div class="pz-name pop">${esc(pname(R,pz.winner))}</div><div class="vsub">${p.desc} 🖤</div></div></div>`;
   Confetti.burst(260); Sound.playWin('win',R.st.audio?.winSel); await showFor(ov,15000);
 }
+const FALSO_EXTRA=[(k)=>`😒 Sério? Já são ${k} bingos falsos nessa festa.`,(k,n)=>`👁️ O bingo tá de olho em você, ${n}.`,()=>`🫠 Minha paciência tá acabando…`,
+  ()=>`📝 Anotado. Vou contar tudo pra aniversariante.`,()=>`🤖 Erro 404: bingo não encontrado na sua cartela.`,()=>`😤 Eu tenho memória, viu?`,(k,n)=>`🙃 ${n}, querido(a)… isso é um bingo, não um palpite.`];
+function falsoStep(k,name){
+  const s={face:'🤡',title:'BINGO FALSO!',msg:'',prank:null,prenda:k%5===0};
+  if(k===1){ s.title='HAHAHA ERA FALSO!'; s.msg='Achou que ia enganar o bingo? 🤡'; }
+  else if(k===2){ s.face='🙄'; s.title='DE NOVO?!'; s.msg='Tá achando que bingo é bagunça? Olha essa cartela direito!'; }
+  else if(k===3){ s.face='😠'; s.title='⚠️ AVISO'; s.msg='Quem ficar mentindo BINGO vai sofrer as consequências!'; }
+  else if(k===4){ s.face='😡'; s.title='🚨 ÚLTIMO AVISO'; s.msg='Essa é a última vez. Da próxima… você vai ver.'; }
+  else if(k===5){ s.face='😈'; s.title='EU AVISEI!'; s.msg='Agora vai ter consequência…'; }
+  else if(k===6){ s.face='🤬'; s.title='AH É?!'; s.msg='Da próxima vai ter MAIS consequências…'; }
+  else if(k===7){ s.face='🤬'; s.title='CHEGA!!!'; s.msg='Pronto. Vocês pediram…'; s.prank='encerrado'; }
+  else { s.face=pick(['😤','🤬','😒','🫠','👿']); s.title=pick(['BINGO FALSO!','MENTIRA!','DE NOVO?!','AFF…']); s.msg=FALSO_EXTRA[(k-8)%FALSO_EXTRA.length](k,name);
+    if((k-7)%3===0) s.prank=pick(['tvoff','bsod','semsinal','update']); }
+  return s;
+}
 async function showClaim(pid){
-  const ov=$('#ovBig'), a=analyzePlayer(R.players[pid]||{},R.drawnSet);
-  ov.innerHTML=`<div class="pz-big shake">📣</div><div class="pz-name" style="font-size:10vh">${esc(pname(R,pid))}</div><div class="pz-title">GRITOU BINGO!</div><div class="vsub" id="clv">…</div>`;
+  const ov=$('#ovBig'), a=analyzePlayer(R.players[pid]||{},R.drawnSet), name=pname(R,pid);
+  ov.innerHTML=`<div class="pz-big shake">📣</div><div class="pz-name" style="font-size:10vh">${esc(name)}</div><div class="pz-title">GRITOU BINGO!</div><div class="vsub" id="clv">…</div>`;
   ov.classList.add('on'); Sound.alert(); await sleep(1800);
   const real=PRIZES.some(p=>{const pz=R.prizes[p.k]; return (pz?.status==='pending'&&pz.cands.split(',').some(c=>c.startsWith(pid+':')))||(pz?.status!=='confirmed'&&a[p.k]===0)});
-  if(real){ $('#clv').innerHTML='<b style="color:var(--gr);font-size:5vh">🔎 Parece que é sério! Conferindo…</b>'; Sound.ding(); }
-  else { const miss=PRIZES.filter(p=>R.prizes[p.k]?.status!=='confirmed'&&a[p.k]!=null).map(p=>`${p.ico} falta ${a[p.k]}`).join(' · ');
-    $('#clv').innerHTML=`<b style="color:var(--rd);font-size:6vh">🤡 BINGO FALSO!</b><div class="mut" style="margin-top:1vh">${miss||'nem cartela tem 😂'}</div>`; Sound.fail(); }
-  await showFor(ov,4500);
+  if(real){ $('#clv').innerHTML='<b style="color:var(--gr);font-size:5vh">🔎 Parece que é sério! Conferindo…</b>'; Sound.ding(); await showFor(ov,4500); return; }
+  const k=(R.st.falseN||0)+1; upd({'state/falseN':k,[`players/${pid}/falsos`]:(R.players[pid]?.falsos||0)+1});
+  const st=falsoStep(k,name);
+  const miss=PRIZES.filter(p=>R.prizes[p.k]?.status!=='confirmed'&&a[p.k]!=null).map(p=>`${p.ico} falta ${a[p.k]}`).join(' · ');
+  ov.innerHTML=`<div class="fface">${st.face}</div><div class="ftitle">${esc(st.title)}</div><div class="fmsg">${esc(st.msg)}</div>
+    <div class="vsub mut" style="font-size:2.6vh;margin-top:2vh">${esc(name)}: ${miss||'nem cartela tem 😂'}</div><div class="fcount">BINGOS FALSOS NA FESTA: ${k}</div>`;
+  ov.classList.add('on'); Sound.fail(); if(k>=3) setTimeout(()=>Sound.alert(),1600);
+  await showFor(ov,st.prank?4200:5500);
+  if(st.prank) await prank(st.prank);
+  if(st.prenda){ ov.innerHTML=`<div class="pz-big shake">🎁</div><div class="ftitle" style="color:var(--yl)">PRENDA!</div><div class="pz-name" style="font-size:10vh">${esc(name)}</div>
+      <div class="msg-big" style="font-size:6vh;margin-top:3vh">Pague uma prenda que a aniversariante escolher 😈</div>`;
+    ov.classList.add('on'); Confetti.burst(200); Sound.fanfare(); await showFor(ov,11000); }
+}
+async function prank(kind){
+  const el=$('#ovPrank'), wasAmb=!Sound.amb.paused; Sound.amb.pause(); Sound.stopWin(); try{speechSynthesis.cancel()}catch(e){}
+  const rx=$('#reacts'); rx.style.visibility='hidden'; el.classList.add('on');
+  const show=h=>{ el.innerHTML=h; };
+  const tvOff=async()=>{ show('<div class="crt"></div>'); Sound.tone(9000,.5,'sine',0,.08,200); await sleep(800); show(''); };
+  const lol=async(a,b)=>{ show('<div class="crt on"></div>'); await sleep(450); show(`<div class="pk lol"><h1>${a}</h1><p>${b}</p></div>`); Sound.fanfare(); await sleep(3800); };
+  if(kind==='encerrado'){
+    show(`<div class="pk stop"><h1>🛑 BINGO ENCERRADO</h1><p>Motivo: tinha gente incomodando 😤</p><div class="cdn" id="cdn">Desligando em 3…</div></div>`); Sound.alert();
+    for(const t of [2,1]){ await sleep(1100); const c=$('#cdn'); if(c) c.textContent=`Desligando em ${t}…`; Sound.tone(440,.15,'square',0,.2); }
+    await sleep(1100); await tvOff(); await sleep(2600); await lol('😂 BRINCADEIRAAA!','…mas o bingo tá de olho 👁️');
+  } else if(kind==='tvoff'){ await tvOff(); await sleep(3200); await lol('😂 PEGADINHA!','Da próxima eu desligo de verdade, hein…'); }
+  else if(kind==='bsod'){
+    show(`<div class="pk bsod"><div class="sad">:(</div><p>O Bingo do Caos encontrou um problema e precisa ser reiniciado.</p><p>Motivo: <b>BINGOS_FALSOS_DEMAIS</b></p><p id="bsp">0% concluído</p></div>`);
+    for(let p=0;p<=100;p+=Math.ceil(Math.random()*9)){ const e=$('#bsp'); if(e) e.textContent=Math.min(100,p)+'% concluído'; await sleep(160); }
+    await sleep(700); await lol('😂 PEGADINHA!','Reiniciei só a minha paciência.');
+  } else if(kind==='semsinal'){
+    const cols=['#c0c0c0','#c0c000','#00c0c0','#00c000','#c000c0','#c00000','#0000c0'];
+    show(`<div class="pk bars">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}<div class="ns">SEM SINAL</div></div>`); Sound.tone(1000,4,'sine',0,.06);
+    await sleep(4800); await lol('😂 VOLTEI!','Achou que tinha caído o sinal?');
+  } else {
+    show(`<div class="pk upd"><div class="spin"></div><h2>Atualizando o Bingo do Caos…</h2><p id="upp">Não desligue a TV · 0%</p></div>`);
+    for(const p of [12,34,57,78,91,99,99,99]){ await sleep(600); const e=$('#upp'); if(e) e.textContent=`Não desligue a TV · ${p}%`; }
+    await sleep(900); await lol('😂 PEGADINHA!','Atualização: bingo falso agora dá prenda.');
+  }
+  el.classList.remove('on'); el.innerHTML=''; rx.style.visibility=''; if(wasAmb&&Sound.playing) Sound.playAmb();
+}
+
+/* ---------- parabéns / tela final ---------- */
+TV.sp={tok:0,iv:[]};
+function endSpecial(){ TV.sp.tok++; TV.sp.iv.forEach(clearInterval); TV.sp.iv=[]; const o=$('#ovSpecial'); if(o){ o.classList.remove('on'); o.innerHTML=''; } if(Sound.winOn) Sound.fadeWin(); }
+function bdayPhotos(){ return Media.bday.length?Media.bday:Media.photos; }
+function bdayBlock(withThanks){
+  const nome=localStorage.getItem('bingo_nome_aniv')||'', cols=['#ff2e93','#ffd23f','#22d3ee','#a3ff3b','#fff','#a855f7'];
+  const t=(withThanks?'OBRIGADO!':'PARABÉNS').split('').map((c,i)=>`<span style="--i:${i};color:${cols[i%cols.length]}">${c}</span>`).join('');
+  return `<div class="pscene col"><div class="rays"></div><div class="bd-title">${t}</div>
+    <div class="bd-name">${withThanks?`Valeu por virem! 🖤 ${nome?`E parabéns, ${esc(nome)}! 🎂`:'🎂'}`:(nome?`${esc(nome)}! 🎂🖤`:'🎂🖤')}</div><div class="bd-photo" id="bdPh"></div><div class="bd-cake">🎂</div></div>`;
+}
+function startSlides(tok){
+  const ph=shuffle(bdayPhotos()); let i=0;
+  const step=()=>{ if(TV.sp.tok!==tok) return; const box=$('#bdPh'); if(!box) return; if(!ph.length){ box.innerHTML=''; return; }
+    const rot=(Math.random()*10-5).toFixed(1); box.innerHTML=`<div class="polaroid pop" style="transform:rotate(${rot}deg)"><img src="${ph[i%ph.length]}"><div class="cap">${esc(pick(CONFIG.LEGENDAS_FOTO))}</div></div>`; i++; };
+  step(); TV.sp.iv.push(setInterval(step,3800)); TV.sp.iv.push(setInterval(()=>{ if(TV.sp.tok===tok) Confetti.burst(90); },5000));
+}
+function startBday(){
+  endSpecial(); const tok=TV.sp.tok, o=$('#ovSpecial');
+  o.innerHTML=bdayBlock(false); o.classList.add('on'); Confetti.burst(260); Sound.playWin('bday',null,600000); startSlides(tok);
+}
+async function runFinal(){
+  endSpecial(); const tok=TV.sp.tok, o=$('#ovSpecial'), r=R, alive=()=>TV.sp.tok===tok;
+  const scene=inner=>`<div class="pscene col" style="justify-content:center"><div class="rays"></div>${inner}</div>`;
+  const face=pid=>{ const h=Media.headFor(pid,r), ph=Media.personPhotos(pid,r)[0]; return h?`<img class="hd" src="${h}">`:ph?`<img src="${ph}">`:`<div class="em">😈</div>`; };
+  o.classList.add('on'); Sound.playWin('bday',null,600000);
+  o.innerHTML=scene(`<div class="fin-big">FIM DO CAOS 🖤</div><div class="bd-name" style="margin-top:2vh">o resumo da noite…</div>`); Confetti.burst(200);
+  await sleep(5000); if(!alive()) return;
+  o.innerHTML=scene(`<div class="fin-h">🏆 OS VENCEDORES</div><div class="fin-cards">${PRIZES.map((p,i)=>{ const pz=r.prizes[p.k]; const w=pz?.status==='confirmed'?pz.winner:null;
+    return `<div class="fcard" style="animation-delay:${i*.35}s"><div class="ic">${p.ico}</div>${w?face(w):'<div class="em">🤷</div>'}<div class="nm">${w?esc(pname(r,w)):'ninguém'}</div><div class="pz">${p.nome}</div></div>`; }).join('')}</div>`); Sound.fanfare();
+  await sleep(8000); if(!alive()) return;
+  const caos=Object.entries(r.players).filter(([,p])=>p.apont).sort((a,b)=>b[1].apont-a[1].apont)[0];
+  if(caos){ const h=Media.headFor(caos[0],r);
+    o.innerHTML=h?puppetScene(caos[1].name,h,'',`CAOS`,{qk:'🔥 A PESSOA MAIS CAÓTICA DA NOITE',stamp:`APONTADO(A) ${caos[1].apont}× 🔥`,sub:'Foi quem mais levou dedo na cara essa noite 😂'})
+      :scene(`<div class="fin-h">🔥 A PESSOA MAIS CAÓTICA DA NOITE</div><div class="fin-big">${esc(caos[1].name)}</div><div class="bd-name">apontado(a) ${caos[1].apont} vez(es)!</div>`);
+    Confetti.burst(160); Sound.alert(); await sleep(9000); if(!alive()) return; }
+  const liar=Object.entries(r.players).filter(([,p])=>p.falsos).sort((a,b)=>b[1].falsos-a[1].falsos)[0];
+  if(liar){ o.innerHTML=scene(`<div class="fin-h">🤡 MENTIROSO(A) DO BINGO</div><div class="fin-cards"><div class="fcard" style="width:30vw">${face(liar[0])}<div class="nm">${esc(liar[1].name)}</div><div class="pz">${liar[1].falsos} BINGO(S) FALSO(S)</div></div></div>`); Sound.fail(); await sleep(7000); if(!alive()) return; }
+  o.innerHTML=scene(`<div class="fin-h">📊 A NOITE EM NÚMEROS</div><div class="fin-stats"><div><b>${r.drawn.length}</b><span>números sorteados</span></div><div style="animation-delay:.3s"><b>${r.st.roundsDone||0}</b><span>rodadas de "quem é mais provável"</span></div><div style="animation-delay:.6s"><b>${r.st.falseN||0}</b><span>bingos falsos 🤡</span></div><div style="animation-delay:.9s"><b>${Object.keys(r.players).length}</b><span>pessoas no caos</span></div></div>`);
+  await sleep(7000); if(!alive()) return;
+  o.innerHTML=bdayBlock(true); Confetti.burst(260); startSlides(tok);
+}
+function spawnReact(e,name){
+  const box=$('#reacts'); if(!box) return; const d=document.createElement('div'); d.className='rfl';
+  d.style.left=(4+Math.random()*92)+'vw'; d.style.setProperty('--sx',((Math.random()*16-8)).toFixed(1)+'vw');
+  d.innerHTML=`<b>${esc(e)}</b><i>${esc(name)}</i>`; box.appendChild(d); setTimeout(()=>d.remove(),4000);
 }
 
 const qRest=q=>String(q||'').replace(/^\s*quem\s+(é|e)\s+(o|a)?\s*mais\s+prov[aá]vel\s*/i,'');
@@ -1170,14 +1480,14 @@ function hatSVG(){ const u=rid(4), k=pick(['party','party','crown','none']);
   if(k==='party') return `<svg class="hat" viewBox="0 0 60 82"><defs><pattern id="hs${u}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="14" height="14" fill="#22d3ee"/><rect width="7" height="14" fill="#ff2e93"/></pattern></defs><path d="M30,10 L57,76 Q30,84 3,76 Z" fill="url(#hs${u})" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="30" cy="9" r="8" fill="#ffd23f" stroke="#fff" stroke-width="3"/></svg>`;
   if(k==='crown') return `<svg class="hat crown" viewBox="0 0 80 52"><path d="M5,47 L9,10 L27,30 L40,4 L53,30 L71,10 L75,47 Z" fill="#ffd23f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="5" r="4" fill="#ff2e93"/><circle cx="9" cy="10" r="3.5" fill="#22d3ee"/><circle cx="71" cy="10" r="3.5" fill="#22d3ee"/><rect x="8" y="38" width="64" height="7" fill="#e6b800"/></svg>`;
   return ''; }
-function puppetScene(name,headUrl,q,kw){
+function puppetScene(name,headUrl,q,kw,o={}){
   const em=shuffle(['😈','🔥','💅','🤡','💀','🖤','⭐','😱','🍷','🎉']).slice(0,6);
   const spots=[[4,8],[30,6],[88,10],[92,62],[60,82],[6,72]];
   const stk=em.map((e,i)=>`<div class="stk" style="left:${spots[i][0]}vw;top:${spots[i][1]}vh;animation-delay:${(.4+i*.15).toFixed(2)}s,${(i*.3).toFixed(1)}s;transform:rotate(${(Math.random()*40-20).toFixed(0)}deg)">${e}</div>`).join('');
   return `<div class="pscene"><div class="rays"></div>${stk}
     <div class="pupwrap"><div class="pup">${bodySVG(kw)}<div class="headw">${hatSVG()}<img src="${headUrl}"></div></div></div>
-    <div class="ptxt"><div class="vq-k">QUEM É MAIS PROVÁVEL ${esc(q)}</div><div class="pname">${esc(name)}</div><div class="stamp">O MAIS PROVÁVEL! 😈</div>
-      <div class="vsub" style="text-align:left;margin-top:4vh">ganhou o direito de marcar <b style="color:var(--yl)">1 número antecipado</b>! Escolhe no celular 📱</div></div></div>`;
+    <div class="ptxt"><div class="vq-k">${o.qk?esc(o.qk):`QUEM É MAIS PROVÁVEL ${esc(q)}`}</div><div class="pname">${esc(name)}</div><div class="stamp">${o.stamp?esc(o.stamp):'O MAIS PROVÁVEL! 😈'}</div>
+      <div class="vsub" style="text-align:left;margin-top:4vh">${o.sub?esc(o.sub):'ganhou o direito de marcar <b style="color:var(--yl)">1 número antecipado</b>! Escolhe no celular 📱'}</div></div></div>`;
 }
 function avatarHTML(pid,r){
   const head=Media.headFor(pid,r), ph=Media.personPhotos(pid,r)[0];
@@ -1260,7 +1570,7 @@ function phOnRoom(){
   const S=PH.seen;
   if(r.st.lastDraw&&r.st.lastDraw.t>S.draw){ S.draw=r.st.lastDraw.t; const ld=r.st.lastDraw;
     if(!ld.undo&&a){ const n=ld.n; const where=a.cards.map((c,i)=>c&&c.includes(n)?i+1:0).filter(Boolean);
-      setTimeout(()=>{ if(where.length){ vib([120,60,120,60,200]); toast(`🎱 <b>${fmt(n)}</b> — VOCÊ TEM! (cartela ${where.join(' e ')}) 🖤`,4000); } else toast(`🎱 Saiu <b>${fmt(n)}</b>`,2500,'pu'); },3800); } }
+      setTimeout(()=>{ if(where.length){ vib([120,60,120,60,200]); toast(`🎱 <b>${fmt(n)}</b> — VOCÊ TEM! (cartela ${where.join(' e ')}) 🖤${numPhrase(n)?'<br>'+esc(numPhrase(n)):''}`,4500); } else toast(`🎱 Saiu <b>${fmt(n)}</b>${numPhrase(n)?' — '+esc(numPhrase(n)):''}`,3500,'pu'); },3800); } }
   for(const k of near) if(!S.near.has(k)) setTimeout(()=>{ vib([300,100,300]); toast(`😱 Falta <b>1</b> pra ${PZ[k].ico} ${PZ[k].nome}!`,5000,'yl'); },4200);
   S.near=near;
   for(const p of PRIZES){ const pz=r.prizes[p.k]||{}, s=pz.status||''; if(s!==S.prizes[p.k]){ S.prizes[p.k]=s; if(!first&&s==='confirmed'){
@@ -1285,6 +1595,7 @@ function phRender(){
   $('#phNav').classList.toggle('hidden',!PH.host||!me); $('#ph').classList.toggle('nonav',!PH.host||!me);
   if(!me){ if(PH.view!=='name'){ viewName(); if(PH.wasIn) toast('👋 Você saiu da sala (removido ou jogo reiniciado). Entre de novo se quiser jogar.',7000,'yl'); } PH.wasIn=false; return; }
   PH.wasIn=true;
+  if(['scan','corners','edit'].includes(PH.view)) return; // não interrompe o cadastro
   if(PH.host&&PH.tab==='host'){ if(PH.view!=='host'){ PH.view='host'; phMainSet('<div class="wrap" id="hpWrap"></div>'); PH.hp=buildHostPanel($('#hpWrap')); } PH.hp.update(); return; }
   if(['scan','corners','edit'].includes(PH.view)) return; // não interrompe o cadastro
   const a=analyzePlayer(me,r.drawnSet);
@@ -1311,10 +1622,12 @@ function viewSetup(a){
     ${a.n===1?`<button class="btn-gh big" data-skip>Jogar só com 1 cartela por enquanto</button>`:''}</div>`);
   const m=$('#phMain'); if(!m._b){ m._b=1; m.addEventListener('click',phMainClick); }
 }
+let lastReact=0;
 function phMainClick(e){
+  const rb=e.target.closest('[data-react]'); if(rb){ if(Date.now()-lastReact<700) return; lastReact=Date.now(); vib(25); upd({[`reacts/${ME}`]:{e:rb.dataset.react,t:Date.now()}}); rb.classList.add('pop'); setTimeout(()=>rb.classList.remove('pop'),600); return; }
   const s=e.target.closest('[data-scan]'), ed=e.target.closest('[data-edit]');
   if(s) return viewScan(+s.dataset.scan);
-  if(ed){ const c=parseList(R.players[ME]['c'+ed.dataset.edit]); return viewEdit(+ed.dataset.edit,c.length===25?c:null,null,null); }
+  if(ed) return editCard(+ed.dataset.edit,ME);
   if(e.target.closest('[data-skip]')) upd({[`players/${ME}/skip2`]:true});
 }
 
@@ -1322,6 +1635,7 @@ function phMainClick(e){
 function buildGame(){
   phMainSet(`<div class="pg-top"><div id="pgLast"></div><div class="pg-info"><div class="mk pg-t">Bingo do Caos 🖤</div><div class="pg-c" id="pgCount"></div></div><button class="sm btn-gh" id="pgMenu">⋯</button></div>
     <div class="strip checker"></div><div id="pgQ"></div><div class="pg-chips" id="pgChips"></div><div class="cards" id="pgCards"></div>
+    <div class="reacts-bar">${['😂','🔥','🤡','😈','🖤','👏'].map(e=>`<button data-react="${e}">${e}</button>`).join('')}</div>
     <button class="bingo-btn" id="pgBingo">BINGO!</button><p class="mut" style="text-align:center;font-size:.78rem;margin:10px 16px">★ roxo = número antecipado · rosa = sorteado<br>Grita BINGO na sala também! 📣</p>`);
   let cool=0;
   $('#pgBingo').onclick=async()=>{ if(Date.now()-cool<8000) return toast('Calma, já foi! 😂'); if(await confirmar('<h3>Gritar BINGO? 📣</h3><p class="mut">Vai aparecer na TV pra todo mundo. Se for falso… 🤡</p>','📣 BINGO!')){ cool=Date.now(); vib([200,80,200]); Act.claim(); } };
@@ -1343,7 +1657,7 @@ function updateGame(a){
 async function phMenu(){
   const v=await sheet(`<h3>Menu</h3>`,[{label:'✏️ Corrigir cartela 1',val:'e0'},{label:'✏️ Corrigir cartela 2',val:'e1'},{label:'📷 Refazer foto 1',val:'s0'},{label:'📷 Refazer foto 2',val:'s1'},{label:'🙋 Trocar nome',val:'nm'},{label:PH.host?'🎛️ Já sou anfitrião':'🎛️ Sou o anfitrião',val:'host',cls:'btn-pu'},{label:'Fechar',val:null,cls:'btn-gh'}]);
   if(!v) return;
-  if(v[0]==='e'){ const c=parseList(R.players[ME]['c'+v[1]]); viewEdit(+v[1],c.length===25?c:null,null,null); }
+  if(v[0]==='e') editCard(+v[1],ME);
   else if(v[0]==='s') viewScan(+v[1]);
   else if(v==='nm'){ const n=await sheet(`<h3>Novo nome</h3><input id="nn" maxlength="18" value="${esc(R.players[ME].name)}">`,[{label:'Cancelar',val:null,cls:'btn-gh'},{label:'Salvar',val:bg=>bg.querySelector('#nn').value.trim(),cls:'btn-pk'}]);
     if(n){ localStorage.setItem('bingo_nome',n); upd({[`players/${ME}/name`]:n}); } }
@@ -1356,9 +1670,11 @@ async function phMenu(){
 
 /* ---------- SCANNER (foto → leitura dos números) ---------- */
 let SC={ci:0,src:null,corners:null};
-function viewScan(ci){
-  PH.view='scan'; SC={ci,src:null,corners:null};
-  phMainSet(`<div class="wrap"><div class="box"><h2>📷 Cartela ${ci+1}</h2>
+function editCard(ci,pid=ME){ SC={ci,pid,src:null,corners:null}; const c=parseList(R.players[pid]?.['c'+ci]); viewEdit(ci,c.length===25?c:null,null,null); }
+const scWho=()=>SC.pid&&SC.pid!==ME?` de <span style="color:var(--yl)">${esc(pname(R,SC.pid))}</span>`:'';
+function viewScan(ci,pid=ME){
+  PH.view='scan'; SC={ci,pid,src:null,corners:null};
+  phMainSet(`<div class="wrap"><div class="box"><h2>📷 Cartela ${ci+1}${scWho()}</h2>
     <p class="mut" style="margin-bottom:12px">Dicas: cartela <b>reta</b>, foto <b>de cima</b>, com <b>boa luz</b> e sem sombra. Depois você ajusta os 4 cantos na área dos números.</p>
     <label class="btn btn-pk big">📷 Tirar foto<input type="file" accept="image/*" capture="environment" hidden id="scCam"></label>
     <label class="btn big" style="margin-top:8px">🖼️ Escolher da galeria<input type="file" accept="image/*" hidden id="scGal"></label>
@@ -1403,7 +1719,7 @@ function viewCorners(){
   svg.addEventListener('pointermove',e=>{ if(drag<0) return; SC.corners[drag]=pt(e); draw(); });
   svg.addEventListener('pointerup',()=>drag=-1); svg.addEventListener('pointercancel',()=>drag=-1);
   $('#cRot').onclick=()=>{ SC.src=rotateCanvas(SC.src); SC.corners=null; viewCorners(); };
-  $('#cBack').onclick=()=>viewScan(SC.ci);
+  $('#cBack').onclick=()=>viewScan(SC.ci,SC.pid);
   $('#cGo').onclick=async()=>{ $('#cGo').disabled=true; $('#cRot').disabled=true; $('#ocrP').classList.remove('hidden');
     const set=(p,t)=>{ $('#ocrBar').style.width=Math.round(p*100)+'%'; $('#ocrT').textContent=t; };
     set(.03,'Endireitando a cartela…'); await sleep(30);
@@ -1412,7 +1728,7 @@ function viewCorners(){
     $('#fbType').onclick=()=>viewEdit(SC.ci,null,null,warpURL);
     set(.06,'📺 Enviando pra TV ler…');
     try{ if(!OCRS) OCRS=await makeStore(SALA,store.mode!=='firebase','ocr'); }catch(e){ OCRS=null; }
-    const key=`${ME}_${SC.ci}_${rid(4)}`; let done=false, un=null;
+    const key=`${SC.pid||ME}_${SC.ci}_${rid(4)}`; let done=false, un=null;
     const fallback=msg=>{ if(done) return; done=true; un&&un(); OCRS&&OCRS.update({[key]:null}); set(0,msg); $('#ocrFb').classList.remove('hidden'); };
     if(!OCRS) return fallback('Sem conexão com a TV 😕');
     un=OCRS.subKey(key,o=>{ if(done||!o) return;
@@ -1466,7 +1782,7 @@ function viewEdit(ci,nums,flags,warpURL){
   const nFlag=flags.filter(Boolean).length;
   let g=''; for(let c=0;c<5;c++) g+=`<div class="hd" style="background:${COLS[c]}">${LETRAS[c]}</div>`;
   for(let i=0;i<25;i++){ if(i===12){g+='<div class="free"></div>';continue} const v=nums[i]; g+=`<input data-i="${i}" inputmode="numeric" maxlength="2" value="${v||''}" class="${flags[i]?'warn':''}">`; }
-  phMainSet(`<div class="wrap"><div class="box"><h2>✏️ Confere a cartela ${ci+1}</h2>
+  phMainSet(`<div class="wrap"><div class="box"><h2>✏️ Confere a cartela ${ci+1}${scWho()}</h2>
     ${warpURL?`<img src="${warpURL}" style="width:100%;max-width:300px;display:block;margin:6px auto 10px;border-radius:10px;border:2px solid #3a3a52">`:''}
     <p class="mut" style="margin-bottom:10px">${warpURL?(nFlag?`Li a cartela! <b style="color:var(--yl)">${nFlag} número(s) em amarelo</b> merecem uma olhada.`:'Li tudo! Só confere rapidinho 👀'):'Digite os números da cartela, linha por linha.'}</p>
     <div class="edgrid" id="edg">${g}</div><div class="mut" id="edMsg" style="font-size:.85rem;margin-top:10px;min-height:1.2em"></div>
@@ -1484,7 +1800,7 @@ function viewEdit(ci,nums,flags,warpURL){
   validate();
   $('#edSave').onclick=()=>{ const {vals,errs}=validate(); if(errs){ $('#edMsg').innerHTML=`<span style="color:var(--rd)">Tem ${errs} campo(s) vazio(s) ou inválido(s). Lembra: B 1–15 · I 16–30 · N 31–45 · G 46–60 · O 61–75, sem repetir.</span>`; return; }
     const arr=[]; for(let i=0;i<25;i++) arr.push(i===12?0:vals[i]);
-    upd({[`players/${ME}/c${ci}`]:arr.join(',')}); toast(`✅ Cartela ${ci+1} salva!`); vib(60); PH.view=''; setTimeout(phRender,50); };
+    upd({[`players/${SC.pid||ME}/c${ci}`]:arr.join(',')}); toast(`✅ Cartela ${ci+1}${SC.pid&&SC.pid!==ME?' de '+esc(pname(R,SC.pid)):''} salva!`); vib(60); PH.view=''; setTimeout(phRender,50); };
   $('#edBack').onclick=()=>{ PH.view=''; phRender(); };
 }
 
